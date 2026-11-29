@@ -1,5 +1,5 @@
-JUNIPER LANE RETAIL - DEMO ORDER SNAPSHOT
-Fictional records derived from orders.csv. All timestamps use the same fictional business time zone as Recovery Policy 1.0. This is not a live order or stock system.
+JUNIPER LANE RETAIL - ORDER SNAPSHOT
+Case-local records derived from orders.csv. All timestamps use the same case-specific business time zone as Recovery Policy 1.0. This is not a live order or stock system.
 
 OrderID=CC-101; Store=Harbor Central; Status=Picking; SnapshotAt=2026-11-13 11:50; PromiseAt=2026-11-13 12:00; NoticeSent=No; AlternativeAvailable=Unknown; CustomerConsent=Unknown
 OrderID=CC-102; Store=Pine Street; Status=Ready; SnapshotAt=2026-11-13 11:50; PromiseAt=2026-11-13 13:00; NoticeSent=No; AlternativeAvailable=NotApplicable; CustomerConsent=NotApplicable

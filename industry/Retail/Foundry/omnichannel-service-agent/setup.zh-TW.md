@@ -4,7 +4,7 @@
 
 ## 開始前
 
-使用既有且已核准的非生產 [Microsoft Foundry](https://ai.azure.com/) 專案。確認區域、相容的模型部署、配額，以及 File Search 與請求佐證資料的存取權限。使用 Microsoft Entra 登入，並確認具備該專案的 **Foundry User** 角色。若使用專案連結的儲存體，確認該儲存體上具備必要的 **Storage Blob Data Contributor** 權限。請先由專案擁有者核准建立資源、上傳虛構檔案及模型與 File Search 費用。不為本示範新增或變更共用基礎設施。
+使用既有且已核准的非生產 [Microsoft Foundry](https://ai.azure.com/) 專案。確認區域、相容的模型部署、配額，以及 File Search 與請求佐證資料的存取權限。使用 Microsoft Entra 登入，並確認具備該專案的 **Foundry User** 角色。若使用專案連結的儲存體，確認該儲存體上具備必要的 **Storage Blob Data Contributor** 權限。請先由專案擁有者核准建立資源、上傳虛構檔案及模型與 File Search 費用。不為本案例新增或變更共用基礎設施。
 
 [Foundry 角色型存取控制](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) · [File Search 設定與支援格式](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/file-search)
 
@@ -24,7 +24,7 @@
 | [returns_policy.txt](knowledge/returns_policy.txt) | 退換貨評估、例外情形與轉交規則 `RP-1` 至 `RP-6`。 |
 | [service_playbook.txt](knowledge/service_playbook.txt) | 退換貨回應格式、草稿措辭與資料使用邊界。 |
 
-原始 CSV 與三份政策文字檔保留來源內容；來源請見[案例首頁](README.zh-TW.md)。查單文字檔由 CSV 整理而來，沒有新增紀錄。[SHA256SUMS](SHA256SUMS) 記錄資料、知識檔案與沿用的驗收檔案的相對路徑及 SHA-256，雜湊以 LF 換行的正式檔案為準。不要將驗收提示或答案當作知識上傳。
+CSV 仍是來源快照；三份政策文字檔、查單文字檔與取貨驗收 CSV 是由[案例首頁](README.zh-TW.md)列出的兩個來源案例改寫的本案例副本，操作規則、政策 ID 與訂單紀錄維持不變。[SHA256SUMS](SHA256SUMS) 記錄資料、知識檔案與選定驗收檔案的相對路徑及 SHA-256，雜湊以 LF 換行的正式檔案為準。不要將驗收提示或答案當作知識上傳。
 
 ## B. 匯出版本確認後用 SDK 重建
 

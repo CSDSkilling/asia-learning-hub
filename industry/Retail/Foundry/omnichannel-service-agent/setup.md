@@ -4,7 +4,7 @@
 
 ## Before using a Foundry project
 
-Use an existing, approved nonproduction [Microsoft Foundry](https://ai.azure.com/) project. Confirm the selected region, compatible model deployment, quota, and access to File Search and request evidence. Use Microsoft Entra sign-in and the **Foundry User** role on the project. Where project-backed storage is used, confirm the required **Storage Blob Data Contributor** access on that storage account. Ask the project owner to approve resource creation, synthetic file uploads, and model and File Search charges. Do not create or change shared infrastructure for this demo.
+Use an existing, approved nonproduction [Microsoft Foundry](https://ai.azure.com/) project. Confirm the selected region, compatible model deployment, quota, and access to File Search and request evidence. Use Microsoft Entra sign-in and the **Foundry User** role on the project. Where project-backed storage is used, confirm the required **Storage Blob Data Contributor** access on that storage account. Ask the project owner to approve resource creation, synthetic file uploads, and model and File Search charges. Do not create or change shared infrastructure for this use case.
 
 [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) · [File Search setup and supported formats](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/file-search)
 
@@ -24,7 +24,7 @@ If an authorized operator already created a candidate with Azure CLI, skip steps
 | [returns_policy.txt](knowledge/returns_policy.txt) | Return assessment, exceptions, and escalation rules `RP-1`–`RP-6`. |
 | [service_playbook.txt](knowledge/service_playbook.txt) | Return response format, draft wording, and data boundaries. |
 
-The CSV and three policy text files are verbatim source snapshots; their origins are the two cases linked in the [README](README.md). The tabular lookup is derived from the CSV without adding records. [SHA256SUMS](SHA256SUMS) records the case-relative hashes for the data, uploaded knowledge, and inherited acceptance files. Hashes apply to the canonical LF files. Do not upload evaluation inputs or answers as knowledge.
+The CSV remains a source snapshot. The three policy text files, tabular lookup, and pickup acceptance CSV are case-local derivatives of the two cases linked in the [README](README.md); operational rules, policy IDs, and order records are unchanged. [SHA256SUMS](SHA256SUMS) records the case-relative hashes for the data, uploaded knowledge, and selected acceptance files. Hashes apply to the canonical LF files. Do not upload evaluation inputs or answers as knowledge.
 
 ## B. Rebuild with the SDK after accepting the export
 

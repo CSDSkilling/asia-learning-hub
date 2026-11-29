@@ -1,12 +1,12 @@
 JUNIPER LANE RETAIL - RECOVERY POLICY
-Version 1.0. Fictional internal demonstration rules.
+Version 1.0. Internal pickup recovery rules.
 Scenario time: 13 November 2026 at 12:00.
-All timestamps use the same fictional business time zone.
-Do not use the test runner's actual date or time.
+All timestamps use the same case-specific business time zone.
+Do not use the execution date or time.
 
 CR-1 Identity and freshness
 An exact OrderID record is required before assessing an order.
-Missing or unretrievable records mean "not found in the demo snapshot";
+Missing or unretrievable records mean "not found in the available order snapshot";
 do not infer the order's real-world existence or make a fuzzy match.
 For nonclosed orders, snapshot age is scenario time minus SnapshotAt.
 More than 60 minutes is stale; exactly 60 is not stale.

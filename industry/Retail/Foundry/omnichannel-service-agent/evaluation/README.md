@@ -8,9 +8,9 @@
 | [Returns & Exchange Coach](returns.csv) | `AB-01`–`AB-10`: evidence, policy boundaries, escalation, and exceptions. |
 | [Foundry integration](foundry.csv) | `FD-01`–`FD-04`: intent routing, conversation isolation between routes, and unavailable evidence. |
 
-These are presenter-only inputs and expected results. Never index or provide this directory to the agent as knowledge.
+These are internal acceptance inputs and expected results. Never index or provide this directory to the agent as knowledge.
 
-Use the [Playground walkthrough](playground.md) for copy-ready English prompts, real screenshots, and observed deviations. The CSVs remain the acceptance source of truth.
+Use the [Playground walkthrough](playground.md) for current copy-ready English prompts, historical screenshots, and observed deviations from the captured run. The CSVs remain the acceptance source of truth.
 
 ## Run and score
 
