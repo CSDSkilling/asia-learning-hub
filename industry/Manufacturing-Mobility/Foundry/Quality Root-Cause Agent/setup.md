@@ -66,7 +66,7 @@ Set-Location -LiteralPath '.\industry\Manufacturing-Mobility\Foundry\Quality Roo
 if (Test-Path -LiteralPath .\main.py) { python --version; python -m venv .venv }
 ```
 
-The version printed should be 3.11 or later. Then install the packages. The dependency check runs only if the installation succeeds:
+The version printed should be 3.11 or later. Then install the packages. The installation can take several minutes (about 6 minutes on one test computer) and prints progress while it works, so wait for it to finish. The dependency check runs only if the installation succeeds:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -119,7 +119,7 @@ This command **sends billable requests to the model** and takes about 90 seconds
 Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 ```
 
-The three roles run one after another without any input from you. When the report appears, go on to step 6 instead of running the command again.
+The three roles run one after another without any input from you. When the report appears, go on to step 6 instead of running the command again. If a red `Traceback` appears instead, see [Troubleshooting](#a-red-traceback-error-in-step-5).
 
 ### 6. Read the report
 
@@ -171,6 +171,18 @@ If you are the peer verifying this demo, follow the guide without help and fill 
 The sections below are reference material, not additional steps.
 
 ## Troubleshooting
+
+### A red "Traceback" error in step 5
+
+A setup mistake shows up as a long red `Traceback`. This is expected. **Read the last line**, which names the problem. These errors stop the program before any request is sent to the model, so they are not billed.
+
+| Last line says | What to do |
+|---|---|
+| `Set FOUNDRY_PROJECT_ENDPOINT to a real value` or `Set FOUNDRY_MODEL to a real value` | `.env` still has a `<...>` placeholder or an empty value. Repeat step 4, replace both values, and save the file. |
+| `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint` | You entered a portal page address. Use the project endpoint from step 2, in the form `https://<resource-name>.services.ai.azure.com/api/projects/<project-name>`. |
+| `Azure CLI not found on path` | Install Azure CLI, open a new PowerShell terminal, and repeat step 1. |
+
+Then run the command in step 5 again.
 
 ### Sign-in or permission errors
 
