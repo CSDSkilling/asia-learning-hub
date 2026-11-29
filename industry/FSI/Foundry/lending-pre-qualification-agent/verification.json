@@ -1,0 +1,23 @@
+{
+  "artifact": "instructions_snapshot_only",
+  "source_version": 7,
+  "prompt_sha256": "0538c25ba8667bc8f81b3af940fa77ca0c4c0db2e5280870f4cbb41bb9ec8c06",
+  "prompt_encoding": "UTF-8 without BOM; original line endings preserved",
+  "mandatory_boilerplate_matches": 0,
+  "non_instruction_configuration_unchanged": true,
+  "verified_stable_route": {
+    "selector": "FixedRatio",
+    "version": 7,
+    "traffic_percentage": 100
+  },
+  "native_api_smoke": {
+    "http_status": 200,
+    "status": "completed",
+    "case": "synthetic SGP mortgage assessment"
+  },
+  "not_verified": [
+    "Foundry portal UI",
+    "independent teammate setup reproduction",
+    "live API_UNAVAILABLE fallback"
+  ]
+}

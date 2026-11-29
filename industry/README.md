@@ -13,6 +13,7 @@ This repository contains a collection of class-ready, use-case-led teaching fram
 | **Financial Services** | Copilot Studio | [Financial Inclusion Impact (Microsoft Copilot harness)](FSI/Copilot-Studio/Financial%20Inclusion%20Impact%20Agent) |
 | **Financial Services** | Copilot Studio | [Commercial Credit Health & Ratio Analyzer (Microsoft Copilot harness)](FSI/Copilot-Studio/Commercial%20Credit%20Health%20Ratio%20Analyzer) |
 | **Financial Services** | Copilot Studio | [Lending Pre-Qualification Agent (Microsoft Copilot harness)](FSI/Copilot-Studio/Lending%20Pre-Qualification%20Agent) |
+| **Financial Services** | Foundry | [Lending Pre-Qualification Agent (instructions snapshot)](FSI/Foundry/lending-pre-qualification-agent) |
 | **Healthcare** | Copilot | [Reducing Readmissions Through Better Care Transitions](Healthcare/Copilot/Lamna%20Healthcare) |
 | **Healthcare** | Agent Builder | [Hospital Pre-Authorization Assistant](Healthcare/Agent%20Builder/Hospital%20Pre-Authorization%20Assistant) |
 | **IT/ITeS** | Copilot | [IT Service Desk Monthly Service Review](IT-ITeS/Copilot/IT%20Service%20Desk%20Monthly%20Service%20Review) |
