@@ -6,6 +6,7 @@ Follow this guide from top to bottom in one Windows PowerShell terminal. By the 
 
 ### What you need
 
+- **Windows computer:** The commands in this guide are for Windows PowerShell and are not tested on macOS or Linux.
 - **Tools:** Python 3.11 or later (tested with 3.14), Azure CLI, and VS Code with this repository cloned or downloaded. Open a PowerShell terminal in the repository root, the `asia-learning-hub` folder, and use it for every step.
 - **A Foundry project and a model deployment** that support tool calling through the Responses API. The demo uses an existing project and does not create one. If you have none, create them once with [Set up Microsoft Foundry resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources); see also [Create a project](https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects) and [Deploy models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments).
 - **Access**, assigned by the project owner:
@@ -149,6 +150,8 @@ You can explain the leading hypothesis, the evidence that limits it, and the nex
 #### Tester checklist
 
 If you are the peer verifying this demo, follow the guide without help and fill in the table. Record preparation time (steps 1-4) and run time (step 5) separately in the notes; there is no pass/fail time target.
+
+**Your environment (fill in first):** Operating system: ____ | Python version (`python --version`): ____ | Model deployment (model name and deployment type): ____
 
 | # | Check | Pass/Fail | Notes |
 |---|---|---|---|

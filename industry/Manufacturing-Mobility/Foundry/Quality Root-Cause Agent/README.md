@@ -68,8 +68,6 @@ All records are fictitious. The demo reuses the weekly data from the Copilot sce
 
 [DATA_DICTIONARY.md](DATA_DICTIONARY.md) has the field definitions, a [glossary](DATA_DICTIONARY.md#plain-language-glossary), and the [checks run on the data](DATA_DICTIONARY.md#validation-results). Tool results are sent to the Foundry model, so the data does not stay on your computer.
 
-[Optional extensions](source/advanced/README.md) lists ideas that are not part of this demo: Magentic, VisionAgent, and Foundry Evals.
-
 ## Appendix: Microsoft Learn alignment
 
 **Course:** [AI-3026-A: Develop AI agents on Azure](https://learn.microsoft.com/en-us/training/courses/ai-3026).
