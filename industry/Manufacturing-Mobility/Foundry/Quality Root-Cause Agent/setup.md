@@ -1,6 +1,6 @@
 # Quality Root-Cause Agent: Setup
 
-Follow this guide from top to bottom in one Windows PowerShell terminal. By the end you will have run the investigation and read its report. You copy one command block at a time; signing in, entering your project details, and reading the report need your input.
+Follow this guide in one Windows PowerShell terminal, running each command block in order. By the end, you will have run the investigation and read its report.
 
 ## Before you start
 
@@ -57,7 +57,7 @@ If you cannot find them, see [Get your project connection details](https://learn
 
 ### 3. Install the Python packages
 
-**Why:** The demo's Python tools read the factory records and run the three roles. A virtual environment keeps its packages separate from your other projects.
+**Why:** The demo needs Python packages to read the factory records and run the three agent roles. A virtual environment keeps these packages separate from your other projects.
 
 From the repository root, go to the demo's `source` folder and create the virtual environment:
 
@@ -131,9 +131,9 @@ First, confirm the weekly pass rates in the report: W40 97.5%, W41 96.9%, W42 93
 
 | What the report finds | What it means | What to check next |
 |---|---|---|
-| Hotter shifts had lower pass rates, and W43 recovered when temperatures came back down. | Oven heating is the leading lead to investigate, not a proven cause. | Verify the sensors and the product's full temperature-over-time curve. |
+| Hotter shifts had lower pass rates, and W43 recovered when temperatures came back down. | The evidence points to oven heating, but does not establish it as the cause. | Verify the sensors and the product's full temperature-over-time curve. |
 | SP-002 stayed in use during the W43 recovery. | The paste batch alone does not explain the drop, but it may interact with the heating conditions. | Review the batch's test results and compare batches under matched conditions. |
-| OP-04 did not work any high-defect W42 shift. | Little supports blaming the new operator. This does not rule out every operator effect. | Review training and assignments, comparing similar operating conditions. |
+| OP-04 did not work any high-defect W42 shift. | The records do not support the new operator as the main explanation. This does not rule out every operator effect. | Review training and assignments, comparing similar operating conditions. |
 | The 2025 oven case fits; the 2024 connector case has a different cause. | A past case can guide the checks but cannot prove today's cause. | Collect current defect and process evidence. |
 
 A complete report has five sections: **Summary**, **Ranked hypotheses**, **Evidence gaps**, **Next checks**, and **Decision boundary**. Its claims cite files, fields, or past-report sections. Spot-check a few against the [weekly quality data](data/quality_supplier_risk.csv) (`First Pass Yield Actual`), the [shift records](data/process_parameters.csv), and the past cases from [2025](knowledge/rca_2025_reflow_profile_drift.md) and [2024](knowledge/rca_2024_connector_misalignment.md).
@@ -174,7 +174,7 @@ The sections below are reference material, not additional steps.
 
 ### A red "Traceback" error in step 5
 
-A setup mistake shows up as a long red `Traceback`. This is expected. **Read the last line**, which names the problem. These errors stop the program before any request is sent to the model, so they are not billed.
+If the program stops with a traceback, **read the final line** to identify the problem. The table below lists common setup errors and how to fix them.
 
 | Last line says | What to do |
 |---|---|

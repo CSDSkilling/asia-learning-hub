@@ -12,7 +12,7 @@ Contoso is a fictitious electronics manufacturer. On Plant A Line 1, which build
 |---|---|---|---|---|
 | First-inspection pass rate | 97.5% | 96.9% | **93.6%** | 97.7% |
 
-It is now after W43. The Quality Engineer knows **what** happened but not **why**. The recovery is one more clue, not proof that a fix worked. The question for the demo:
+After reviewing the results through W43, the Quality Engineer knows **what** happened but not **why**. The recovery is one more clue, not proof that a fix worked. The question for the demo:
 
 > Why did fewer products pass their first inspection in W42 on Contoso Plant A Line 1 (Power Module), and what should we verify before choosing corrective action?
 
@@ -44,19 +44,19 @@ Python tools do the calculations, so the numbers are computed rather than guesse
 
 ## Key Takeaway & Talking point
 
-- **From detection to investigation:** The Copilot scenario shows what happened. This demo asks the next question: why did it happen?
+- **From detection to investigation:** The [Manufacturing Operations Performance & Risk](<../../Copilot/Manufacturing Operations Performance & Risk/README.md>) Copilot scenario shows what happened. This demo asks the next question: why did it happen?
 - **Tools calculate, agents explain:** Pass rates and comparisons come from Python code. The model turns them into a readable report.
 - **Hypotheses, not verdicts:** The report ranks possible causes and lists missing evidence. The Quality Engineer makes the final call.
 
 ## Start the demo
 
-> **Next: open [setup.md](setup.md#before-you-start) and follow it from top to bottom.** Check the prerequisites, then do steps 1 to 6, from Azure sign-in to reading the report. You finish there; you do not need to come back here.
+> To run the demo, follow the prerequisites and six steps in [setup.md](setup.md#before-you-start).
 
 You need Python, Azure CLI, and a Foundry project with a model deployment. **Model requests incur charges.**
 
 ## Data and related material
 
-All records are fictitious. The demo reuses the weekly data from the Copilot scenario [Manufacturing Operations Performance & Risk](<../../Copilot/Manufacturing Operations Performance & Risk/README.md>), so the story continues at the same Contoso plant. It adds the shift records and past investigation reports that the deeper question needs. It runs on its own and does not need that scenario's output.
+All records are fictitious. The demo reuses the weekly data from the Copilot scenario [Manufacturing Operations Performance & Risk](<../../Copilot/Manufacturing Operations Performance & Risk/README.md>), so the story continues at the same Contoso plant. It adds shift-level records and two past investigation reports to investigate the W42 drop. It runs on its own and does not need that scenario's output.
 
 | File | What it holds |
 |---|---|
@@ -75,6 +75,6 @@ All records are fictitious. The demo reuses the weekly data from the Copilot sce
 | Learn module | Applied in this demo |
 |---|---|
 | [Develop an AI agent with Microsoft Agent Framework](https://learn.microsoft.com/en-us/training/modules/develop-ai-agent-with-semantic-kernel/) | Connect to Foundry and expose local analysis and document-reading functions as agent tools |
-| [Orchestrate a multi-agent solution using the Microsoft Agent Framework](https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/) | Apply [sequential orchestration](https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/5-use-sequential-orchestration): analysis, precedent comparison, then reporting with shared evidence |
+| [Orchestrate a multi-agent solution using the Microsoft Agent Framework](https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/) | Apply [sequential orchestration](https://learn.microsoft.com/en-us/training/modules/orchestrate-semantic-kernel-multi-agent-solution/5-use-sequential-orchestration): analysis, past-case review, then reporting with shared evidence |
 
 This is an industry extension of those objectives, not a replacement for the official labs. The agents run locally against an existing model deployment.
