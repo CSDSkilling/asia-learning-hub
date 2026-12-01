@@ -1,4 +1,4 @@
-# From Discharge Delays to Happier Patients: An Operation Manager's Copilot Journey
+# An Operation Manager's Copilot Journey
 
 Contoso Hospital (a fictional hospital) is receiving more complaints from patients who are told in the morning that they can go home, but leave only in the evening.
 
