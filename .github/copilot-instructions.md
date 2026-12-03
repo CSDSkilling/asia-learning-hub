@@ -6,14 +6,13 @@ use case is an independent demo package with its own story, data/knowledge,
 setup, and, where applicable, code or exported Power Platform solution.
 Read the case README and setup guide together before changing its assets.
 
-Use `RULE.md` for the standardized layout and `Instruction.txt` for delivery
-workflow. The coverage and Publisher Name rules below incorporate the updated
-Industry Readiness guidelines and supersede the older values in those files.
+This file is the authoritative repository guidance for use-case structure,
+delivery, coverage, and Publisher values.
 
 ## Industry use cases
 
 - Add new cases under `industry\<Industry>\<Product>\<kebab-case-use-case>\`.
-  Use the product directory names in `RULE.md`: `Copilot`, `Agent-Builder`,
+  Use these exact product directory names: `Copilot`, `Agent-Builder`,
   `Copilot-Studio`, `Foundry`, or `Fabric`. Put country-specific variants in
   a country/region subfolder when needed, rather than making the shared case
   country-specific.
@@ -23,9 +22,9 @@ Industry Readiness guidelines and supersede the older values in those files.
   repeated product-feature explanations. Curate, simplify, and streamline
   Copilot/Cowork-generated material before check-in instead of publishing raw
   generated output. Agent Builder cases also document the agent configuration.
-  For agents, Foundry, and Fabric, `RULE.md` requests environment/setup
-  guidance in `setup.md`; its Agent-Builder diagram omits that file, so clarify
-  the expectation before treating its absence as a violation.
+  Agent Builder, Foundry, and Fabric cases should include environment/setup
+  guidance in `setup.md`; clarify the expectation for a legacy case before
+  treating a missing setup guide as a violation.
 - Keep supporting files with their use case: `data-files\` for Copilot,
   Agent Builder, and Copilot Studio; `source\` for Foundry code; `notebook\`
   and `data\` for Fabric assets. Use publicly available reference data and
@@ -65,20 +64,20 @@ standard-harness cases unless their migration is requested.
   uploads/connections, and demo steps. Link to case-local setup guidance;
   detailed agent-creation instructions are not required.
 
-Use these **Publisher Name** values for new solutions. Keep customization
-prefixes and display names as documented in `RULE.md`'s publisher table;
-short names do not imply new prefixes. Preserve publishers in existing exports.
+Use these Publisher values for new solutions. Keep the customization prefix
+and Publisher Display Name paired with the Publisher Name in the same row.
+Preserve Publisher values in existing exports.
 
-| Industry directory | Publisher Name |
-| --- | --- |
-| `Digital Native` | `DN` |
-| `FSI` | `FSI` |
-| `PS` | `PS` |
-| `Healthcare` | `HC` |
-| `IT-ITeS` | `IT` |
-| `Manufacturing-Mobility` | `MFG` |
-| `Retail` | `RET` |
-| `Telco` | `TEL` |
+| Industry directory | Publisher Display Name | Publisher Name | Publisher Prefix |
+| --- | --- | --- | --- |
+| `Digital Native` | `Digital Native` | `DN` | `dn` |
+| `FSI` | `Financial Services` | `FSI` | `fsi` |
+| `PS` | `Public Sector` | `PS` | `ps` |
+| `Healthcare` | `Healthcare` | `HC` | `hc` |
+| `IT-ITeS` | `IT & ITeS` | `IT` | `it` |
+| `Manufacturing-Mobility` | `Manufacturing & Mobility` | `MFG` | `mfg` |
+| `Retail` | `Retail & Consumer Goods` | `RET` | `rt` |
+| `Telco` | `Telco` | `TEL` | `telco` |
 
 ## Demo commands and verification
 

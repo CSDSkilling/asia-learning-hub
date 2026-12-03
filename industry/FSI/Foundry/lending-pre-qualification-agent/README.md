@@ -32,7 +32,7 @@ No Python, OpenAPI schema, tool configuration, connection, credential, endpoint,
 
 ## Demo steps
 
-Complete the [setup checklist](setup.md) first. The prompts below are convenient wording for the existing synthetic fixture and follow-up scenarios, not saved transcripts of the historical smoke test. Both language versions use the same English prompts; these exact prompts have not been live-tested.
+Complete the [setup checklist](setup.md) first. Both language versions use the same English prompts. The assessment and same-conversation follow-up each passed one v8 agent-reference preview; the assessment also passed one native-endpoint smoke test.
 
 1. Start a new conversation and paste:
 
@@ -65,10 +65,10 @@ Complete the [setup checklist](setup.md) first. The prompts below are convenient
 - Reason: **DTI_AND_LTV_ABOVE_LIMIT**
 - Returned reductions: **SGD 100.00** in monthly debt and **SGD 5,000.00** in requested mortgage amount
 
-**Market context (historical observation):** The earlier case documentation reports World Bank NPL **1.31%** for **2019**, with [World Bank NPL source](https://data.worldbank.org/indicator/FB.AST.NPER.ZS). This observation is not a fixed acceptance value. Live values and years can change; if retrieval fails, use the existing instructions' fallback rather than inventing data.
+**Market context (observed sample):** The v8 preview and native smoke test both reported World Bank NPL **1.31%** for **2019**, with [World Bank NPL source](https://data.worldbank.org/indicator/FB.AST.NPER.ZS). This observation is not a fixed acceptance value. Live values and years can change; if retrieval fails, use the existing instructions' fallback rather than inventing data.
 
 ## Verification scope
 
-The repository records a historical v7 API smoke, not a new run. Portal UI behavior, independent teammate reproduction, the live API-outage fallback, and Traditional Chinese model responses remain unverified. Output wording can vary while exact calculator outputs and guardrail behavior remain unchanged.
+The repository records one v8 agent-reference preview covering the assessment and same-conversation follow-up, plus one v8 native-endpoint smoke test covering the assessment. Portal UI behavior, independent teammate reproduction, the live API-outage fallback, and Traditional Chinese model responses remain unverified. Output wording can vary while exact calculator outputs and guardrail behavior remain unchanged.
 
-See [setup.md](setup.md) for the update checklist and evidence boundaries, [source/agent-instructions.txt](source/agent-instructions.txt) for the unchanged instruction text, and [verification.json](verification.json) for the recorded verification fields.
+See [setup.md](setup.md) for the update checklist and evidence boundaries, [source/agent-instructions.txt](source/agent-instructions.txt) for the versioned instruction text, and [verification.json](verification.json) for the recorded verification fields.
