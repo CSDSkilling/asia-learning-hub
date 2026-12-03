@@ -32,7 +32,7 @@
 
 ## 示範步驟
 
-先完成[設定檢查清單](setup.zh-TW.md)。以下提示是依既有合成測試資料與追問情境整理的便利措辭，不是歷史 smoke test 的對話逐字稿。兩種語言版本使用相同的英文提示；這些確切措辭尚未實測。
+先完成[設定檢查清單](setup.zh-TW.md)。兩種語言版本使用相同的英文提示。評估與同一對話追問各通過一次 v8 agent-reference preview；評估案例也通過一次原生端點 smoke test。
 
 1. 開啟新對話並貼上：
 
@@ -65,10 +65,10 @@
 - 原因：**DTI_AND_LTV_ABOVE_LIMIT**
 - 回傳的減少金額：每月負債減少 **SGD 100.00**，申貸金額減少 **SGD 5,000.00**
 
-**市場背景（歷史觀測）：** 原案例文件記載 World Bank NPL 為 **1.31%**，觀測年為 **2019**，來源為 [World Bank NPL source](https://data.worldbank.org/indicator/FB.AST.NPER.ZS)。這不是固定驗收值。即時取得的數值與年份可能改變；擷取失敗時應依既有指令使用備援訊息，不得編造資料。
+**市場背景（觀測樣本）：** v8 preview 與原生 smoke test 均取得 World Bank NPL **1.31%**，觀測年為 **2019**，來源為 [World Bank NPL source](https://data.worldbank.org/indicator/FB.AST.NPER.ZS)。這不是固定驗收值。即時取得的數值與年份可能改變；擷取失敗時應依既有指令使用備援訊息，不得編造資料。
 
 ## 驗證範圍
 
-儲存庫記錄的是歷史 v7 API smoke test，不是本次重新執行的結果。Portal UI 行為、另一位團隊成員重現設定、真實 API 故障備援與繁中模型回應均未驗證。回應措辭可變，但確切的計算器輸出與防護行為必須維持不變。
+儲存庫記錄一次 v8 agent-reference preview（涵蓋評估與同一對話追問），以及一次 v8 原生端點 smoke test（涵蓋評估案例）。Portal UI 行為、另一位團隊成員重現設定、真實 API 故障備援與繁中模型回應均未驗證。回應措辭可變，但確切的計算器輸出與防護行為必須維持不變。
 
 請參閱 [setup.zh-TW.md](setup.zh-TW.md) 的更新檢查清單與證據界線、[source/agent-instructions.txt](source/agent-instructions.txt) 的原始指令，以及 [verification.json](verification.json) 記錄的驗證欄位。

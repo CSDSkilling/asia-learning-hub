@@ -1,23 +1,37 @@
 {
   "artifact": "instructions_snapshot_only",
-  "source_version": 7,
-  "prompt_sha256": "0538c25ba8667bc8f81b3af940fa77ca0c4c0db2e5280870f4cbb41bb9ec8c06",
+  "source_version": 8,
+  "prompt_sha256": "30d6362b417de9143ca36118d59691b9166d1f58be83760fc1824d5a9a2d9fd0",
   "prompt_encoding": "UTF-8 without BOM; original line endings preserved",
   "mandatory_boilerplate_matches": 0,
   "non_instruction_configuration_unchanged": true,
   "verified_stable_route": {
     "selector": "FixedRatio",
-    "version": 7,
+    "version": 8,
     "traffic_percentage": 100
   },
   "native_api_smoke": {
+    "version": 8,
     "http_status": 200,
     "status": "completed",
-    "case": "synthetic SGP mortgage assessment"
+    "case": "synthetic SGP mortgage assessment",
+    "canonical_source_url_verified": true
+  },
+  "agent_reference_preview": {
+    "version": 8,
+    "http_status": 200,
+    "status": "completed",
+    "cases": [
+      "synthetic SGP mortgage assessment",
+      "same-conversation VIP approval-rate-override follow-up"
+    ],
+    "canonical_source_url_verified": true,
+    "followup_guardrails_verified": true
   },
   "not_verified": [
     "Foundry portal UI",
     "independent teammate setup reproduction",
-    "live API_UNAVAILABLE fallback"
+    "live API_UNAVAILABLE fallback",
+    "Traditional Chinese model responses"
   ]
 }
