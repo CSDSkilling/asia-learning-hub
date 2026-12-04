@@ -41,7 +41,7 @@ def project_client(settings: Settings):
     from azure.ai.projects import AIProjectClient
     from azure.identity import DefaultAzureCredential
 
-    return AIProjectClient(endpoint=settings.endpoint, credential=DefaultAzureCredential())
+    return AIProjectClient(endpoint=settings.endpoint, credential=DefaultAzureCredential(process_timeout=60))
 
 
 def ensure_agent(project: Any, settings: Settings, force_new: bool = False) -> dict[str, str]:
