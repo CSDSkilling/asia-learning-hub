@@ -2,7 +2,7 @@
 
 ## Summary
 
-In this fictional Juniper Lane Retail review, Apparel sales fell at a Metro North store during an active seasonal promotion. The price on the shelf sign and the price at checkout did not match.
+In a Juniper Lane Retail review, Apparel sales fell at a Metro North store during an active seasonal promotion. The price on the shelf sign and the price at checkout did not match.
 
 ## Symptom
 

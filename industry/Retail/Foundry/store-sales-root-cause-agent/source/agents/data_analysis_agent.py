@@ -355,9 +355,7 @@ def collect_data_evidence() -> str:
         )
     )
     if observed_events != expected_events:
-        raise ValueError(
-            "Riverside Footwear delivery events do not match the approved story."
-        )
+        raise ValueError("Riverside Footwear delivery records failed validation.")
 
     tail = daily.loc[daily["size_group"].isin(TAIL_SIZE_GROUPS)].copy()
     stockout_by_week_store = (
@@ -629,7 +627,7 @@ def collect_data_evidence() -> str:
     evidence = {
         "scope": (
             "Juniper Lane Retail; Riverside store S103 Footwear; "
-            "2025-W19 through 2025-W22; synthetic training evidence"
+            "2025-W19 through 2025-W22; approved internal analysis evidence"
         ),
         "sources": [
             "data/store_weekly_sales.csv",

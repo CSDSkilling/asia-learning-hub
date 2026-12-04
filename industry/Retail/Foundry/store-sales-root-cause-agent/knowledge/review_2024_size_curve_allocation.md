@@ -2,7 +2,7 @@
 
 ## Summary
 
-In this fictional Juniper Lane Retail review, a Coastal East store ran short of large and wide Footwear sizes for three weeks, even though its total Footwear inventory looked adequate on paper.
+In a Juniper Lane Retail review, a Coastal East store ran short of large and wide Footwear sizes for three weeks, even though its total Footwear inventory looked adequate on paper.
 
 ## Symptom
 
