@@ -1,0 +1,207 @@
+# 매장 매출 원인 분석 에이전트: 설정 가이드
+
+[English](setup.md) | [繁體中文](setup.zh-TW.md) | [简体中文](setup.zh-CN.md) | [日本語](setup.ja-JP.md) | [한국어](setup.ko-KR.md)
+
+이 가이드는 하나의 Windows PowerShell 터미널에서 각 명령어 블록을 순서대로 실행하도록 구성되어 있습니다. 실행을 마치면 Markdown 형식의 조사 보고서 1건이 출력됩니다.
+
+## 시작하기 전에
+
+### 사전 준비 사항
+
+- **Windows PC:** 모든 명령어는 Windows PowerShell 기준이며 macOS나 Linux에서는 테스트되지 않았습니다.
+- **도구:** Python 3.11 이상, Azure CLI, 그리고 이 리포지토리를 클론하거나 다운로드한 VS Code가 필요합니다. 리포지토리 루트(`asia-learning-hub` 폴더)에서 PowerShell을 열어 모든 단계를 진행하세요.
+- **Foundry 프로젝트 및 모델 배포:** Responses API를 통한 도구 호출(tool calling)을 지원하는 기존 프로젝트와 모델 배포가 필요합니다. 이 데모는 프로젝트, 에이전트, 배포 또는 벡터 스토어를 새로 생성하지 않습니다.
+- **권한:**
+  - 모델 워크플로를 실행하기 위한 Foundry 프로젝트의 **Foundry User** 역할.
+  - 포털에서 상위 Foundry 리소스를 조회해야 하는 경우에만 상위 리소스의 **Reader** 역할. Reader 역할만으로는 이 데모를 실행할 수 없습니다.
+- **모델 사용 요금 발생에 대한 사전 승인.**
+
+프로젝트 생성, 모델 배포, 역할 할당은 관리자 작업입니다. 이 실습만을 위해 과도한 권한을 요청하지 말고, 프로젝트 소유자에게 배포 상태와 할당량(quota)을 확인해 달라고 요청하세요.
+
+### 소요 시간 및 비용
+
+- **준비 시간:** 패키지 설치 시간은 PC 사양과 패키지 캐시 상태에 따라 달라집니다.
+- **데모 진행:** 설정 완료 후 보고서 설명까지 포함해 약 10~15분이 걸립니다. 모델 실행 시간은 배포 환경에 따라 더 길어질 수 있습니다.
+- **과금:** 1회 실행 시 모델에 여러 건의 요청을 보내므로 모델 사용 요금이 발생합니다. 5단계를 실행하기 전에 프로젝트 소유자의 승인을 받으세요.
+- **요금 안내:** [Foundry Models pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/) 및 해당 모델 공급자의 요금 페이지를 참고하세요.
+
+## 단계별 설정
+
+### 1. Azure에 로그인
+
+**이유:** Azure 로그인 인증을 사용하므로 API 키를 별도로 저장하지 않습니다.
+
+```powershell
+az login
+```
+
+로그인이 완료되면 계정을 확인합니다.
+
+```powershell
+az account show --query "{Subscription:name,Tenant:tenantId}" --output table
+```
+
+**확인:** 표시된 테넌트와 구독이 Foundry 프로젝트를 소유하고 있어야 합니다. 토큰이나 자격 증명을 리포지토리에 복사하지 마세요.
+
+### 2. 프로젝트 정보 확인
+
+[Foundry portal](https://ai.azure.com)에서 프로젝트를 열고 다음 두 값을 메모합니다.
+
+- **프로젝트 엔드포인트:** 포털 페이지 URL이 아니라 프로젝트의 전체 HTTPS 주소입니다. 형식은 다음과 같습니다.
+  `https://<resource-name>.services.ai.azure.com/api/projects/<project-name>`
+- **모델 배포 이름:** 카탈로그 모델 이름과 다를 수 있으므로 실제 배포 이름을 확인합니다.
+
+**확인:** 프로젝트 소유자에게 해당 배포가 도구 호출을 지원하고 데모 실행에 충분한 용량이 있는지 확인하세요.
+
+### 3. Python 패키지 설치
+
+리포지토리 루트에서 아래 명령어를 실행합니다.
+
+```powershell
+Set-Location -LiteralPath '.\industry\Retail\Foundry\store-sales-root-cause-agent\source' -ErrorAction Stop
+if (Test-Path -LiteralPath .\main.py) { python --version; python -m venv .venv }
+```
+
+출력되는 Python 버전이 3.11 이상이어야 합니다. 이어서 고정된 버전의 패키지를 설치하고 이상 여부를 확인합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+```
+
+**확인:** 마지막 줄에 **`No broken requirements found.`** 가 출력되어야 합니다. 4단계와 5단계도 `source` 폴더에 머문 상태로 진행합니다.
+
+### 4. 프로젝트 정보 입력
+
+이 데모는 로컬 `.env` 파일에서 프로젝트 엔드포인트와 모델 배포 이름을 읽습니다. 이 파일은 Git에서 무시(ignored)됩니다.
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env -ErrorAction Stop
+}
+notepad.exe .env
+```
+
+`<...>` 플레이스홀더를 2단계에서 확인한 실제 값으로 모두 교체합니다.
+
+```dotenv
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<model-deployment-name>
+```
+
+**확인:** `<...>` 표시가 남아 있지 않고 `.env`에 API 키가 포함되지 않았는지 확인합니다. 터미널 환경 변수는 `.env`보다 우선 적용되므로 충돌하는 변수가 있다면 제거하세요.
+
+### 5. 조사 실행
+
+> **출력 언어 안내:** 프로그램의 콘솔 출력과 생성되는 조사 보고서는 모두 **영어(English)**로 출력됩니다.
+
+프로그램은 다음의 고정된 질문 1건을 실행합니다.
+
+```text
+Why did Footwear net sales at Juniper Lane's Riverside store drop sharply
+in 2025-W20 and stay well below target through 2025-W22, and what should
+operations verify before transferring stock or extending the Footwear
+Refresh promotion?
+```
+
+아래 명령어는 **과금되는 요청을 모델에 전송합니다**.
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+```
+
+모델을 호출하기 전에 프로그램이 전체 2,424개 레코드를 검증한 뒤 아래와 같은 배너를 출력합니다.
+
+```text
+Local inputs checked (2,240 style x size-group records reconciled to weekly
+totals for W19-W22). Riverside large/wide stockout share:
+2025-W19=0.0%, 2025-W20=67.1%, 2025-W21=32.9%, 2025-W22=70.0%.
+Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
+```
+
+모델 작업이 끝나면 보고서 1건이 출력됩니다. 표현만 다르게 얻으려고 명령어를 반복 실행하지 말고, 동일한 근거 기준으로 보고서를 평가하세요.
+
+### 6. 보고서 읽기
+
+이 데모는 입증된 근본 원인을 단정하지 않습니다. 유용한 보고서에는 **Summary**(요약), **Ranked hypotheses**(우선순위 가설), **Evidence gaps**(근거 공백), **Next checks**(다음 확인 항목), **Who decides**(의사결정 주체)의 다섯 가지 영문 섹션이 포함됩니다.
+
+| 예상 소견 | 중요한 이유 | 다음에 확인할 사항 |
+|---|---|---|
+| W20 매출 하락은 주로 판매 수량 감소 때문임 | 평균 판매 단가는 약 `$42` 수준을 유지한 반면, 판매 켤레 수가 W19의 1,234켤레에서 W20의 860켤레로 감소함 | 대형·와이드 사이즈 결품 패턴을 판매 기회손실 및 실물 재고 실사 자료와 비교 |
+| 화/금요일 풋웨어 입고 부족 또는 미입고 이후 대형·와이드 사이즈 그룹이 품절됨 | W19에는 사이즈 가용성이 양호했으나, 이후 발생한 입고 차질이 W20과 W22의 사이즈 결품 시점과 일치함 | 스타일·사이즈 그룹별 물류센터(DC) 피킹 명세서와 매장 진열대/창고 실물 재고 수량 확인 |
+| W21에 일부 회복되었으나 금액 반등 전체를 수량만으로 설명할 수 없음 | W20 단가 기준으로 추가 판매된 62켤레는 W20~W21 반등액 `$6,277`의 약 42%만 설명하며, 나머지는 미확인 단가·믹스 상승분임 | SKU 믹스, 가격 변동, 할인 기록 확인 |
+| `Footwear Refresh` 미적용은 배경 맥락이 될 수 있으나 급락의 증거는 아님 | W20에 프로모션 상태가 바뀌지 않았고, Riverside 매장은 프로모션 없이도 W19에 목표의 96.0%를 달성함 | 먼저 재고 가용성을 정상화한 뒤 통제된 프로모션 테스트가 유용한지 재평가 |
+| 매장 방문객 수와 신규 부문 담당자는 핵심 원인으로 뒷받침되지 않음 | Riverside 매장의 부진은 풋웨어 카테고리에 국한되며, `DL-03`은 화~목요일 매출이 이미 약해진 뒤인 W20 금요일부터 근무를 시작함 | 유사한 재고 조건끼리 비교하고 관찰 데이터의 한계를 명확히 유지 |
+| W19~W22 마진율 하락은 아직 원인이 규명되지 않음 | 매출총이익률이 45.8%에서 38.5%로 하락했지만, 제공된 파일에는 원가·운임·긴급배송·로스·SKU 믹스 세부 내역이 없음 | 마진 개선 조치를 제안하기 전에 원가·운임·로스·믹스 마진 브리지를 먼저 작성 |
+
+실제 문구와 순위는 실행할 때마다 달라질 수 있습니다. 이 표는 실시간 모델 응답 기록이나 녹취록이 아니라 **결정론적 로컬 데이터에서 도출되는 예상 소견**으로 활용하세요.
+
+### 데모가 보여 주는 것과 보여 주지 않는 것
+
+- **보여 주는 것:** 결정론적 데이터 검증과 근거 기반의 출발점을 만들어 내는 재현 가능한 3역할 조사 흐름.
+- **보여 주지 않는 것:** 확정된 근본 원인, 자동 재고 이동, 승인된 프로모션 연장, 또는 인사 결정. 관찰 데이터는 통제된 실험이 아닙니다.
+
+### 완료 기준
+
+대형·와이드 사이즈 재고 가용성이라는 최우선 가설, 해당 가설의 한계, 그리고 다음 검증 단계를 스스로 설명할 수 있으면 완료입니다. 최종 운영 의사결정은 지역 운영 책임자가 내립니다.
+
+## 테스터 체크리스트
+
+다른 팀원이 실습을 재현 검증할 때 사용하세요. 사용한 환경과 정확한 모델 배포 이름을 기록합니다.
+
+**환경:** 운영 체제: ____ | Python 버전(`python --version`): ____ | 모델 배포: ____
+
+| # | 점검 항목 | 통과/실패 | 비고 |
+|---|---|---|---|
+| 1 | '시작하기 전에' 안내가 명확했으며 발표자가 프로젝트, 모델 배포, 권한, 비용 승인을 모두 준비했다. | | |
+| 2 | `No broken requirements found.` 출력과 플레이스홀더가 없는 `.env` 작성을 포함해 1~4단계를 도움 없이 완료했다. | | |
+| 3 | 5단계에서 모델 워크플로 실행 전에 로컬 입력 대조 배너가 출력되었다. | | |
+| 4 | 보고서에 필수 5개 섹션이 모두 포함되어 있다. | | |
+| 5 | W19~W22 Riverside 매장 풋웨어 매출이 `$51,862`, `$36,161`, `$42,438`, `$35,309`와 일치한다. | | |
+| 6 | 보고서가 대형·와이드 사이즈 결품 패턴과 입고 이벤트를 재고 가용성 가설과 연결해 설명한다. | | |
+| 7 | 보고서가 W21의 62켤레 수량 기여분과 미확인 단가·믹스 기여분을 구분해 설명한다. | | |
+| 8 | 보고서가 확정된 원인을 단정하거나 `DL-03`을 비난하거나 `Footwear Refresh`를 증거로 취급하지 않는다. | | |
+| 9 | CSV 파일, 컬럼명, 과거 보고서 섹션 인용이 제공된 데이터와 일치한다. | | |
+| 10 | 최우선 가설, 그 한계, 다음 확인 항목을 자신의 말로 설명할 수 있다. | | |
+
+## 문제 해결
+
+### 5단계에서 빨간색 `Traceback` 오류가 발생한 경우
+
+먼저 마지막 줄을 확인하세요.
+
+| 마지막 줄 메시지 | 조치 방법 |
+|---|---|
+| `Set FOUNDRY_PROJECT_ENDPOINT to a real value` 또는 `Set FOUNDRY_MODEL to a real value` | 4단계를 다시 수행하여 두 플레이스홀더를 모두 실제 값으로 교체하세요. |
+| `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint on services.ai.azure.com.` | 포털 페이지나 다른 host가 아니라 `https://<resource-name>.services.ai.azure.com/api/projects/<project-name>` 형식의 프로젝트 엔드포인트를 사용하세요. |
+| `Azure CLI not found on path` 또는 Azure 자격 증명 오류 발생 | Azure CLI를 설치한 뒤 다시 로그인하고 올바른 구독과 테넌트인지 확인하세요. |
+| 데이터 검증 메시지에 특정 CSV 이름이나 행 불일치가 표시됨 | 제공된 CSV를 수정하지 마세요. 케이스를 다시 다운로드하거나, 다른 파일을 덮어쓰지 않도록 Git에서 해당 파일만 복원하세요. |
+
+### 로그인, 권한 또는 할당량 오류
+
+로그인한 테넌트가 해당 프로젝트를 소유하고 있는지, 소유자가 **Foundry User** 역할을 부여했는지 확인하세요. 게시된 에이전트 엔드포인트 역할은 프로젝트 접근 권한을 대체하지 못합니다. 제한(throttling)이나 할당량 오류가 발생하면 즉시 중단하고 프로젝트 소유자에게 문의하세요. 재시도할 때마다 비용이 발생합니다.
+
+### 패키지 설치 오류
+
+`source` 폴더에서 다음 명령어를 실행하세요.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+```
+
+패키지는 검증된 버전으로 고정되어 있습니다. 조직 정책으로 패키지 소스가 차단된 경우 데모용 패키지 버전을 임의로 바꾸지 말고 패키지 관리자에게 문의하세요.
+
+### 문장 부호나 문자가 깨지는 경우
+
+프로그램은 UTF-8로 출력합니다. 리디렉션한 출력이 깨져 보이면 UTF-8 인코딩으로 여세요.
+
+## 정리
+
+이 데모는 Foundry 리소스를 생성하지 않으므로 삭제할 클라우드 에이전트나 벡터 스토어가 없습니다. 공유 프로젝트와 모델 배포는 그대로 유지하세요. 로컬 `.venv`와 `.env`는 `source` 폴더에 남아 있으며 Git에서 무시됩니다. 발표자가 더 이상 사용하지 않을 때만 이 로컬 파일들을 삭제하세요.
+
+## SDK 참고 자료
+
+- [Microsoft Agent Framework documentation](https://learn.microsoft.com/agent-framework/)
+- [Pinned Foundry integration](https://pypi.org/project/agent-framework-foundry/1.16.1/)
+- [Pinned orchestration package](https://pypi.org/project/agent-framework-orchestrations/1.4.2/)
