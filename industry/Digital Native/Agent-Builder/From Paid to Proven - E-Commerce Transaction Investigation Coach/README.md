@@ -2,7 +2,7 @@
 
 FlashDrop, a fictional 10-minute grocery delivery platform, has a peculiar problem during an Alphonso mango flash sale: **two customers successfully pay for the last box, but only one order is confirmed**. The second customer's inventory reservation expires before a delayed payment webhook is processed. The customer sees a payment-success notification but no order. Should FlashDrop refund, reallocate stock, or wait for reconciliation?
 
-It's **19 November 2026, 19:05 IST** in the workshop story. Incident **GB-2048** is open. The Marketplace Operations shift wants a quick answer, but payment status, order status, stock allocation and refund approval are separate decisions.
+In the **Workshop** , Incident **GB-2048** is open. The Marketplace Operations shift wants a quick answer, but payment status, order status, stock allocation and refund approval are separate decisions.
 
 > All organisations, customer references, transactions, policies and events are fictional. This is a **guided agent-building workshop**, not a live payments or inventory integration. The agent provides recommendations and drafts only.
 
