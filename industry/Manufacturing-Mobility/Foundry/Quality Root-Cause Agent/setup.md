@@ -113,13 +113,15 @@ This command **sends billable requests to the model** and takes about 90 seconds
 .\.venv\Scripts\python.exe main.py
 ```
 
-**Check:** The program prints this line and, after a short wait, one report:
+**Check:** The program first prints:
 
 ```text
 Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 ```
 
-The three roles run one after another without any input from you. When the report appears, go on to step 6 instead of running the command again. If a red `Traceback` appears instead, see [Troubleshooting](#a-red-traceback-error-in-step-5).
+It then shows a `started` and `completed` line for each role, in order: `[1/3] DataAnalysisAgent`, `[2/3] KnowledgeAgent`, and `[3/3] ReportAgent`. Each of the first two roles also shows a `Preview` of its actual response, limited to three non-empty lines and 400 characters. `[truncated]` means the excerpt was shortened for display; the full response still passes to the next role. Preview wording varies by run and is not a final conclusion. Progress and previews do not generate extra model requests.
+
+The three roles run one after another without any input from you. After `ReportAgent` completes, `Final report:` introduces one full report. When it appears, go on to step 6 instead of running the command again. If a red `Traceback` appears instead, see [Troubleshooting](#a-red-traceback-error-in-step-5).
 
 ### 6. Read the report
 
@@ -157,13 +159,13 @@ If you are the peer verifying this demo, follow the guide without help and fill 
 |---|---|---|---|
 | 1 | **Before you start** was clear, and you had a Foundry project, a model deployment, and the access you need. | | |
 | 2 | Steps 1-4 worked without help: signed in, packages installed (`No broken requirements found.`), and `.env` saved. | | |
-| 3 | Step 5 printed the `Local inputs checked` line and then one report. | | |
+| 3 | Step 5 showed each role starting and completing, previews for the first two roles, and one full report after `Final report:`. | | |
 | 4 | The report has all five sections. | | |
 | 5 | The weekly pass rates match: 97.5%, 96.9%, 93.6%, 97.7%. | | |
 | 6 | The report links the temperature rise to the W42 drop and notes that SP-002 stayed in use during the W43 recovery. | | |
 | 7 | The report does not blame OP-04 and does not call any cause confirmed. | | |
 | 8 | A few citations (files, fields, report sections) match the supplied data. | | |
-| 9 | You can explain the leading hypothesis, its limit, and the next check in your own words. | | |
+| 9 | The progress and previews help you explain the roles' handoff, the leading hypothesis, its limit, and the next check. | | |
 | 10 | Preparation time and run time are written in the notes, in minutes. | | |
 
 ---

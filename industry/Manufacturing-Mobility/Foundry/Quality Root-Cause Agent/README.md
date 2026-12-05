@@ -2,7 +2,7 @@
 
 **From a quality drop to an investigation plan:** A short Python demo in which three AI roles, running on a Microsoft Foundry model, help a Contoso Quality Engineer decide what to check next after a drop in first-inspection pass rate.
 
-**Audience:** MTTs presenting Microsoft Foundry to manufacturing customers. **Format:** one command, one report, no front end.
+**Audience:** MTTs presenting Microsoft Foundry to manufacturing customers. **Format:** one command, console progress and previews, one final report, no front end.
 
 ## Business Scenario
 
@@ -39,6 +39,8 @@ You run one command. Three roles then work one after another, each passing its f
 | **Data analyst** (`DataAnalysisAgent`) | Calculates pass rates by week and compares oven temperature, soldering-paste batch, and operator assignments. |
 | **Past-case reviewer** (`KnowledgeAgent`) | Reads two past investigations, one about oven heating and one about a connector alignment problem, and compares them with today's problem. |
 | **Report writer** (`ReportAgent`) | Combines the evidence, ranks the possible causes, and proposes checks. |
+
+The console shows when each role starts and finishes, with short previews of the first two roles' actual responses. These are excerpts, not extra model-generated summaries; full responses still pass to the next role. The final report appears once, after all three finish.
 
 Python tools do the calculations, so the numbers are computed rather than guessed. Microsoft Agent Framework passes work from one role to the next, and one Microsoft Foundry model deployment powers all three roles. The demo creates no agents or deployments in Foundry; it only calls an existing model.
 
