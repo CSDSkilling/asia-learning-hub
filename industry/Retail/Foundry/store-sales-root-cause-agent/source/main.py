@@ -66,7 +66,7 @@ async def main() -> None:
         "Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...",
         flush=True,
     )
-    async with AzureCliCredential() as credential:
+    async with AzureCliCredential(process_timeout=60) as credential:
         async with FoundryChatClient(
             project_endpoint=settings["FOUNDRY_PROJECT_ENDPOINT"],
             model=settings["FOUNDRY_MODEL"],

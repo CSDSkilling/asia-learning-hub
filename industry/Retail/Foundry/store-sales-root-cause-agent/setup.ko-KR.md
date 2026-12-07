@@ -174,6 +174,7 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 |---|---|
 | `Set FOUNDRY_PROJECT_ENDPOINT to a real value` 또는 `Set FOUNDRY_MODEL to a real value` | 4단계를 다시 수행하여 두 플레이스홀더를 모두 실제 값으로 교체하세요. |
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint on services.ai.azure.com.` | 포털 페이지나 다른 host가 아니라 `https://<resource-name>.services.ai.azure.com/api/projects/<project-name>` 형식의 프로젝트 엔드포인트를 사용하세요. |
+| `Timed out waiting for Azure CLI` | 프로그램은 Azure CLI가 token을 반환할 때까지 최대 60초 동안 기다립니다. 먼저 `az account get-access-token --resource https://ai.azure.com --query expiresOn -o tsv`를 한 번 실행하여 로그인 상태와 지연을 확인하세요. 이 명령이 즉시 성공할 때까지 모델 워크플로를 다시 실행하지 마세요. |
 | `Azure CLI not found on path` 또는 Azure 자격 증명 오류 발생 | Azure CLI를 설치한 뒤 다시 로그인하고 올바른 구독과 테넌트인지 확인하세요. |
 | 데이터 검증 메시지에 특정 CSV 이름이나 행 불일치가 표시됨 | 제공된 CSV를 수정하지 마세요. 케이스를 다시 다운로드하거나, 다른 파일을 덮어쓰지 않도록 Git에서 해당 파일만 복원하세요. |
 

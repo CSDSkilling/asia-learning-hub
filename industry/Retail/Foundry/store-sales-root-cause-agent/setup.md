@@ -208,6 +208,7 @@ Read the final line first.
 |---|---|
 | `Set FOUNDRY_PROJECT_ENDPOINT to a real value` or `Set FOUNDRY_MODEL to a real value` | Repeat step 4 and replace both placeholders. |
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint on services.ai.azure.com.` | Use the project endpoint, not a portal page or other host: `https://<resource-name>.services.ai.azure.com/api/projects/<project-name>`. |
+| `Timed out waiting for Azure CLI` | The program allows 60 seconds for Azure CLI to return a token. Run `az account get-access-token --resource https://ai.azure.com --query expiresOn -o tsv` once to check sign-in and latency; do not rerun the model workflow until this command succeeds promptly. |
 | `Azure CLI not found on path` or an Azure credential error appears | Install Azure CLI, sign in again, and confirm the correct subscription and tenant. |
 | A data-validation message names a CSV or says rows do not tie | Do not edit the supplied CSVs. Re-download the case or restore that specific file from Git without using the CLI to rewrite other files. |
 
