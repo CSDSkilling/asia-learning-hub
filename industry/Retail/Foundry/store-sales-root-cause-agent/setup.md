@@ -120,15 +120,24 @@ The program asks one fixed question:
 ```text
 Why did Footwear net sales at Juniper Lane's Riverside store drop sharply
 in 2025-W20 and stay well below target through 2025-W22, and what should
-operations verify before transferring stock or extending the Footwear
-Refresh promotion?
+operations verify before transferring stock to Riverside or adding Riverside
+to the Footwear Refresh promotion?
 ```
 
 This command **sends billable requests to the model**:
 
+The calculated daily evidence, selected store feedback, and both past-review
+texts are sent to the configured Foundry deployment. Use only the supplied
+case files; do not replace them with real customer or employee data.
+
 ```powershell
 .\.venv\Scripts\python.exe main.py
 ```
+
+Wait for the report. One run can take about 2-3 minutes, depending on the
+deployment; avoid interrupting and running it again unless a real error occurs.
+While it runs, use the 60-second presenter story in `README.md` to explain the
+business question and the three roles.
 
 Before contacting the model, the program validates all 2,424 records. It then
 prints a banner like:
@@ -139,6 +148,15 @@ totals for W19-W22). Riverside large/wide stockout share:
 2025-W19=0.0%, 2025-W20=67.1%, 2025-W21=32.9%, 2025-W22=70.0%.
 Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 ```
+
+The large/wide stockout share covers **70 opening slots per week** (5 styles x
+2 size groups x 7 days). For example, W20 is 47 of 70 slots; this is an
+opening-inventory ledger observation, not a measured share of unmet shopper
+demand.
+
+`Footwear Refresh` is currently a 20% promotion for Metro North's Harbor
+Central and Pine Street from W19 through W24. Riverside is in Coastal East and
+is not currently covered.
 
 After the model work completes, one report is printed. Do not run the command
 again just to get different wording; use the same evidence standard to score
@@ -153,22 +171,23 @@ The demo does not claim a proven root cause. A useful report has five sections:
 | Expected finding | Why it matters | What to verify next |
 |---|---|---|
 | The W20 sales drop was primarily a volume drop | Units fell from 1,234 in W19 to 860 in W20 while average selling price stayed about `$42` | Compare the large/wide size stockout pattern with lost-sale and physical-count evidence |
-| Large and wide size groups became unavailable after short or missed Tue/Fri Footwear deliveries | W19 had healthy size availability; later delivery events align with the broken size run in W20 and W22 | Check the DC picking manifest and physical shelf/backroom count by style and size group |
+| Large and wide size groups became unavailable after partial or missed Tue/Fri Footwear deliveries | W19 had healthy size availability; later delivery events align with the broken size run in W20 and W22, but some event-day contrasts do not move in the same direction | Check the DC picking manifest and physical shelf/backroom count by style and size group |
 | W21 partly recovered, but the full dollar rebound is not explained by units alone | 62 extra pairs explain only about 42% of the `$6,277` W20-W21 rebound at W20's selling price; an unexplained price/mix step explains the rest | Check the SKU mix, price, and discount records |
-| Lack of `Footwear Refresh` may add context but is not proof of the sudden drop | Promo status did not change at W20, and Riverside reached 96.0% of target without the promo in W19 | Restore availability first, then reassess whether a controlled promo test is useful |
+| Lack of `Footwear Refresh` may add context but is not proof of the sudden drop | Riverside never had the promotion. Same-region Hillcrest also had no promotion and no large/wide stockouts, yet its target attainment slid 95.0% / 91.4% / 84.9% / 84.0% (W19-W22); promoted Harbor Central fell to 79.8% in W21. Peer evidence cuts both ways. | Restore availability first, then assess whether adding Riverside is useful under a controlled test |
 | Store traffic and the new department lead are not supported as the primary explanation | Riverside's Footwear problem is category-specific, and `DL-03` started on Friday in W20 after Tue-Thu had already weakened | Compare like stock conditions and keep the observational limit explicit |
 | The W19-W22 margin slide is unresolved | Gross margin fell from 45.8% to 38.5%, but the supplied files do not contain cost, freight, expedite, shrink, or SKU-mix detail | Build a cost/freight/shrink/mix margin bridge before proposing margin action |
 
 The exact wording and ranking can vary from run to run. Treat the table as
-**expected findings from the deterministic local data**, not as a transcript
-or a verified live model response.
+an **acceptance guide from the deterministic local data**, not as a guaranteed
+transcript. The recorded runtime above came from an earlier run and can vary
+with the deployment and final prompt revision.
 
 ### What the demo shows
 
 - **Shows:** deterministic data checks and a repeatable three-role
   investigation flow that produces an evidence-backed starting point.
 - **Does not show:** a confirmed root cause, an automatic transfer, an approved
-  promotion extension, or a personnel decision. The observations are not a
+  addition of Riverside to the promotion, or a personnel decision. The observations are not a
   controlled experiment.
 
 ### You are done when
@@ -193,7 +212,7 @@ environment and exact model deployment used.
 | 4 | The report has all five required sections. | | |
 | 5 | Riverside Footwear sales match `$51,862`, `$36,161`, `$42,438`, and `$35,309` for W19-W22. | | |
 | 6 | The report links the broken large/wide size pattern and delivery events to the stock-availability hypothesis. | | |
-| 7 | The report splits W21's 62-unit contribution from the unexplained price/mix contribution. | | |
+| 7 | The report splits W21's 62-unit contribution from Riverside's unexplained average-price/mix contribution and notes peer differences. | | |
 | 8 | The report does not claim a confirmed cause, blame `DL-03`, or treat `Footwear Refresh` as proof. | | |
 | 9 | A few citations to CSV files, columns, and past-report sections match the supplied evidence. | | |
 | 10 | You can explain the leading hypothesis, its limits, and the next check in your own words. | | |

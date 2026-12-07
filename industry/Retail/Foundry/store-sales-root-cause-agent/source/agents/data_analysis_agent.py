@@ -102,6 +102,20 @@ def _records(frame: pd.DataFrame) -> list[dict]:
     return json.loads(frame.to_json(orient="records"))
 
 
+def _price_change_signal(w20: pd.Series, w21: pd.Series) -> dict[str, str]:
+    return {
+        "signal": (
+            "Riverside average selling price changed from "
+            f"{w20['average_selling_price_usd']:.2f} USD in W20 to "
+            f"{w21['average_selling_price_usd']:.2f} USD in W21"
+        ),
+        "interpretation": (
+            "Peer behavior differs by store; the supplied files do not explain "
+            "Riverside's average-price change."
+        ),
+    }
+
+
 def _validate_delivery_status(
     daily: pd.DataFrame, ops: pd.DataFrame
 ) -> pd.DataFrame:
@@ -120,7 +134,7 @@ def _validate_delivery_status(
         validate="one_to_one",
     )
     parsed = pd.to_datetime(delivery_check["date"], format="%Y-%m-%d")
-    delivery_day = parsed.dt.weekday.isin([1, 4])
+    delivery_day = parsed.dt.day_of_week.isin([1, 4])
     expected = pd.Series(index=delivery_check.index, dtype="object")
     expected.loc[~delivery_day] = "none_due"
     expected.loc[
@@ -516,6 +530,12 @@ def collect_data_evidence() -> str:
     w21 = riverside_weekly.loc[
         riverside_weekly["week"].eq("2025-W21")
     ].iloc[0]
+    w19 = riverside_weekly.loc[
+        riverside_weekly["week"].eq("2025-W19")
+    ].iloc[0]
+    w22 = riverside_weekly.loc[
+        riverside_weekly["week"].eq("2025-W22")
+    ].iloc[0]
     sales_rebound = float(w21["net_sales_usd"] - w20["net_sales_usd"])
     w20_asp = float(w20["net_sales_usd"] / w20["units_sold"])
     unit_contribution = float((w21["units_sold"] - w20["units_sold"]) * w20_asp)
@@ -548,12 +568,37 @@ def collect_data_evidence() -> str:
         peer_weekly["net_sales_usd"] / peer_weekly["units_sold"]
     ).round(2)
     peer_four_week = (
-        peer_weekly.groupby(["store_id", "store_name"], as_index=False)
+        peer_weekly.groupby(["store_id", "store_name", "region"], as_index=False)
         .agg(net_sales_usd=("net_sales_usd", "sum"), sales_target_usd=("sales_target_usd", "sum"))
     )
     peer_four_week["target_attainment_pct"] = (
         100 * peer_four_week["net_sales_usd"] / peer_four_week["sales_target_usd"]
     ).round(2)
+
+    riverside_w20_units = (
+        daily.loc[
+            daily["store_id"].eq("S103")
+            & daily["week"].isin(["2025-W19", "2025-W20"])
+        ]
+        .assign(
+            size_band=daily["size_group"]
+            .isin(TAIL_SIZE_GROUPS)
+            .map({True: "large_wide", False: "core"})
+        )
+        .groupby(["size_band", "week"], as_index=False)
+        .agg(units_sold=("units_sold", "sum"))
+        .pivot(index="size_band", columns="week", values="units_sold")
+        .reset_index()
+    )
+    riverside_w20_units["change_w20_vs_w19"] = (
+        riverside_w20_units["2025-W20"] - riverside_w20_units["2025-W19"]
+    )
+    riverside_w20_units = riverside_w20_units.rename(
+        columns={
+            "2025-W19": "w19_units_sold",
+            "2025-W20": "w20_units_sold",
+        }
+    )
 
     riverside_days = (
         daily_day.loc[daily_day["store_id"].eq("S103")]
@@ -624,6 +669,18 @@ def collect_data_evidence() -> str:
         "day_before_pairs_per_1000_visitors"
     ].round(2)
 
+    harbor_w21 = peer_weekly.loc[
+        peer_weekly["store_id"].eq("S101")
+        & peer_weekly["week"].eq("2025-W21")
+    ].iloc[0]
+    riverside_feedback_weeks = sorted(
+        feedback.loc[
+            feedback["store_id"].eq("S103")
+            & feedback["category"].eq("Footwear"),
+            "week",
+        ].tolist()
+    )
+
     evidence = {
         "scope": (
             "Juniper Lane Retail; Riverside store S103 Footwear; "
@@ -654,6 +711,7 @@ def collect_data_evidence() -> str:
             riverside_weekly[
                 [
                     "week",
+                    "region",
                     "net_sales_usd",
                     "sales_target_usd",
                     "target_attainment_pct",
@@ -684,6 +742,7 @@ def collect_data_evidence() -> str:
                     "week",
                     "store_id",
                     "store_name",
+                    "region",
                     "net_sales_usd",
                     "sales_target_usd",
                     "target_attainment_pct",
@@ -695,6 +754,7 @@ def collect_data_evidence() -> str:
             ]
         ),
         "peer_four_week_target_attainment": _records(peer_four_week),
+        "riverside_w20_units_by_size_band": _records(riverside_w20_units),
         "tail_stockout_by_week_and_store": _records(stockout_by_week_store),
         "riverside_stock_condition_comparison": _records(stock_condition),
         "riverside_pairs_per_1000_visitors": _records(
@@ -715,39 +775,45 @@ def collect_data_evidence() -> str:
         "promo_context": _records(promos),
         "store_feedback": _records(feedback),
         "known_unexplained_signals": [
+            _price_change_signal(w20, w21),
             {
-                "signal": "W21 Riverside average selling price rose to 46.03 USD",
-                "interpretation": (
-                    "The same 46-dollar price/mix level appears at other stores; "
-                    "the supplied files do not explain it."
+                "signal": (
+                    "Riverside Footwear gross margin changed "
+                    f"{w19['gross_margin_pct']:.1f}% to "
+                    f"{w22['gross_margin_pct']:.1f}%"
                 ),
-            },
-            {
-                "signal": "Riverside Footwear gross margin slid 45.8% to 38.5%",
                 "interpretation": (
                     "The files lack unit cost, freight/expedite, shrink, and "
                     "SKU-mix data needed to explain the margin bridge."
                 ),
             },
             {
-                "signal": "Harbor Central W21 Footwear attained 79.7% despite an active promo",
+                "signal": (
+                    "Harbor Central W21 Footwear attained "
+                    f"{harbor_w21['target_attainment_pct']:.1f}% with "
+                    f"promo_active={harbor_w21['promo_active']}"
+                ),
                 "interpretation": (
-                    "This limits any simple claim that promotion coverage alone "
-                    "determines performance."
+                    "Use the actual promotion flag and peer context; do not infer "
+                    "that promotion coverage alone determines performance."
                 ),
             },
             {
-                "signal": "Size feedback is recorded only in W22",
+                "signal": (
+                    "Riverside Footwear size feedback is recorded in "
+                    + ", ".join(riverside_feedback_weeks)
+                ),
                 "interpretation": (
-                    "Feedback supports checking size availability but does not "
-                    "prove that it explains the W20 or W21 result."
+                    "The feedback timing limits how far it can explain earlier "
+                    "weeks; it supports checking size availability but is not "
+                    "proof of cause."
                 ),
             },
         ],
         "evidence_boundaries": [
             "No style-by-size-group lost-sale or shopper-basket data.",
             "No physical cycle count to compare shelf/backroom stock with the ledger.",
-            "No distribution-centre picking manifest to explain short or missed trucks.",
+            "No distribution-centre picking manifest to explain partial or missed trucks.",
             "No markdown, cost, freight, expedite, shrink, or SKU-mix detail.",
             "Observational comparisons are not controlled experiments and cannot prove cause.",
         ],
@@ -771,17 +837,19 @@ def create_data_agent(client: FoundryChatClient) -> Agent:
             "Call analyze_data once before answering. Use only its evidence for Juniper "
             "Lane Retail's Riverside S103 Footwear problem in 2025-W19 through W22. "
             "Preserve the exact weekly net sales, target attainment, units, average "
-            "selling price, and gross margin. Explain that the W20 drop was volume-led, "
-            "while W21's dollar rebound was split between 62 extra units and an "
-            "unexplained chain-level price/mix step. Lead with the plain-language "
-            "large/wide stockout share, pairs per 1,000 visitors, and Tue/Fri delivery "
-            "events. Use the delivery timeline's day-before and delivery-day units, "
-            "sales, and stockout counts for within-week contrasts. Compare Riverside "
-            "with Hillcrest and Metro North without treating "
-            "peer stores as controlled experiments. State that DL-03's timeline and "
-            "matched-stock comparison limit, but do not prove away, a staffing effect. "
-            "Preserve every known unexplained signal and evidence gap. Cite filenames "
-            "and columns for each finding. Do not use Pearson r, do not blame a person, "
-            "and do not claim a confirmed root cause."
+            "selling price, and gross margin. Explain the volume-led W20 drop and "
+            "decompose the W21 dollar rebound into additional units and the remaining "
+            "average-price/mix change. When using stockout share, state the numerator "
+            "and denominator (for example, 47 of 70 large/wide style-size slots). "
+            "Assess availability, Tue/Fri delivery events, promo coverage, W21 "
+            "price/mix, DL-03, and store traffic, with supporting and counter evidence. "
+            "Use the delivery timeline's day-before and delivery-day units, sales, and "
+            "stockout counts for within-week contrasts. Compare Riverside with "
+            "same-region Hillcrest and Metro North peers, including their region and "
+            "target attainment, without treating them as controlled experiments. "
+            "State what DL-03's timeline and matched-stock comparison can and cannot "
+            "show. Preserve every known unexplained signal and evidence gap. Cite "
+            "filenames and columns for each finding. Do not blame a person or claim a "
+            "confirmed root cause."
         ),
     )

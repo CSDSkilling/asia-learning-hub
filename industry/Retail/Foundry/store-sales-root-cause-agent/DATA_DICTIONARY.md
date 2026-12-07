@@ -18,7 +18,7 @@ for the Foundry investigation.
 | Pairs sold per 1,000 store visitors | `SUM(units_sold) / SUM(store_foot_traffic) * 1000` | A plain retail conversion signal; it is not the share of baskets containing Footwear |
 | Average selling price | `net_sales_usd / units_sold` | Realized net Footwear sales divided by pairs sold; it can move with price, discount, or product mix |
 | Footwear department lead | `footwear_dept_lead` | The staff member assigned to the Footwear department for that store-day |
-| Partial delivery | `footwear_delivery_status = partial` | A Tue/Fri Footwear delivery with at least one, but not all 20, style-size-group rows receiving units |
+| Partial delivery | `footwear_delivery_status = partial` | A Tue/Fri Footwear delivery where at least one, but not all 20, style-size-group rows received units; the files do not define an expected order quantity, so partial does not by itself mean a truck was short against an order |
 | Missed delivery | `footwear_delivery_status = missed` | A scheduled Tue/Fri Footwear delivery whose 20 style-size-group rows receive zero units |
 | No delivery due | `footwear_delivery_status = none_due` | A Mon, Wed, Thu, Sat, or Sun when no Footwear replenishment is scheduled |
 | Evidence strength | `Data supports`, `Partial or mixed`, `Not supported as primary cause` | Plain labels used in the report instead of statistical confidence or probability |
@@ -121,6 +121,12 @@ least one pair sold, and the core `US 7-8` and `US 9-10` groups remain in
 stock. `opening_stock == 0` in a large or wide group is the demo's broken
 size-run signal.
 
+The report's weekly large/wide stockout share uses **70 opening slots**:
+5 Footwear styles x 2 large/wide groups (`US 11-12` and
+`Wide (10W-12W)`) x 7 days. Riverside W20's 67.1429% is exactly 47 of 70
+slots opening with zero pairs. This is a ledger availability measure, not a
+share of unmet shopper demand.
+
 ### Size curve and delivery design
 
 The Riverside demand curve is intentionally skewed toward larger and wide
@@ -191,7 +197,8 @@ following facts before the model is called:
   no opening stockout in a core size group.
 - Deliveries occur only on Tuesday and Friday, and the operations status ties
   exactly to the 20 corresponding inventory rows.
-- The Riverside delivery status sequence matches the approved W19-W22 story,
+- The Riverside delivery status sequence matches the expected W19-W22
+  sequence,
   and `DL-03`'s first shift is 2025-05-16.
 - Riverside W20 Tue-Thu daily pairs average 102.67 versus 161.33 in W19
   (-36.36%).

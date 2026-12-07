@@ -31,11 +31,16 @@ left after not finding size 11. The Regional Operations Lead now has the
 detailed daily inventory and store-operations files that were missing from
 the earlier Copilot review.
 
+`Footwear Refresh` is a 20% promotion running from 2025-W19 through 2025-W24
+at Metro North stores Harbor Central and Pine Street. Riverside is in
+Coastal East and is not currently covered by it.
+
 The decision question is:
 
 > Why did Footwear net sales at Riverside drop sharply in 2025-W20 and stay
 > well below target through 2025-W22, and what should operations verify
-> before transferring stock or extending the `Footwear Refresh` promotion?
+> before transferring stock to Riverside or adding Riverside to the
+> `Footwear Refresh` promotion?
 
 | | |
 |---|---|
@@ -45,9 +50,11 @@ The decision question is:
 
 ## 60-second presenter story
 
-> "Riverside Footwear fell from about $52,000 to $36,000 in one week. Before
-> the team transfers stock or extends a 20% promotion, the regional lead
-> wants to know why. This demo runs one fixed question through three roles:
+> "Riverside Footwear fell from about $52,000 to $36,000 in one week.
+> `Footwear Refresh` currently covers only Metro North, not Riverside. Before
+> the team transfers stock to Riverside or adds the store to that 20%
+> promotion, the regional lead wants to know why. This demo runs one fixed
+> question through three roles:
 > a data analyst validates 2,240 daily style-and-size records against the
 > weekly report, a past-case reviewer checks two earlier store reviews, and a
 > report writer ranks the explanations and lists what is still missing.
@@ -116,6 +123,12 @@ sales are linked rather than generated as independent summaries. Core and
 large/wide demand is deliberately made realistic enough to investigate, but
 the records remain synthetic teaching data.
 
+The headline stockout share is measured across **70 large/wide opening
+slots per week**: 5 styles x 2 size groups x 7 days. For example, Riverside
+W20 has 47 of 70 slots opening with zero pairs. It means availability in the
+ledger was broken in those slots; it does not by itself measure unmet shopper
+demand.
+
 For example, this is one `FW-101 / Wide (10W-12W)` row per day from Riverside
 in W20. It is a small, presenter-friendly slice of the 2,240-row ledger:
 
@@ -139,17 +152,20 @@ and the [promotion-display counterexample](knowledge/review_2024_promo_display_m
 The exact prose can vary, but a complete report should:
 
 - show the four weekly Riverside sales results and the W20-W22 target misses;
-- rank broken `US 11-12` and `Wide (10W-12W)` size runs as a leading hypothesis,
-  using stockout share, delivery events, and pairs sold per 1,000 visitors;
+- assess broken `US 11-12` and `Wide (10W-12W)` size runs using the 70-slot
+  stockout numerator, delivery events, pairs sold per 1,000 visitors, and
+  counter-evidence such as sales that rose after a missed delivery;
 - explain that 62 extra pairs support the unit side of W21's rebound, while
   part of the dollar rebound remains a price or mix question;
 - treat lack of promotion coverage as useful context, not a proven cause;
+- compare Hillcrest and Metro North peers for evidence both for and against a
+  promotion explanation;
 - not blame the new department lead (`DL-03`) or assume steady door traffic
   proves unchanged demand;
 - identify the absent lost-sale, physical count, DC manifest, and
   cost/freight/shrink/mix evidence;
-- recommend verification before a transfer or promotion extension and end
-  with a human decision boundary.
+- recommend verification before a transfer to Riverside or adding Riverside
+  to `Footwear Refresh`, and end with a human decision boundary.
 
 ## Start the demo
 

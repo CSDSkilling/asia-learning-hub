@@ -7,8 +7,8 @@ from agents import create_data_agent, create_knowledge_agent, create_report_agen
 QUESTION = (
     "Why did Footwear net sales at Juniper Lane's Riverside store drop sharply "
     "in 2025-W20 and stay well below target through 2025-W22, and what should "
-    "operations verify before transferring stock or extending the Footwear "
-    "Refresh promotion?"
+    "operations verify before transferring stock to Riverside or adding "
+    "Riverside to the Footwear Refresh promotion?"
 )
 
 
