@@ -1,0 +1,17 @@
+vintage_month,product,channel,early_dq_target_90d,early_dq_actual_90d,customer_complaints,verification_vendor,verification_service,risk_rating
+2026-01,Unsecured Personal Loan,Digital,0.0250,0.0200,19,Vendor VerifiCore,Payroll & Bank Verification,Low
+2026-01,Auto Loan,Dealer,0.0120,0.0110,8,Internal verification service,Dealer document verification,Low
+2026-01,Home Equity Line,Branch,0.0080,0.0070,3,Internal verification service,Property and income review,Low
+2026-01,Credit Card,Digital,0.0300,0.0280,16,Vendor CardTrust,Identity and device verification,Low
+2026-02,Unsecured Personal Loan,Digital,0.0250,0.0250,24,Vendor VerifiCore,Payroll & Bank Verification,Medium
+2026-02,Auto Loan,Dealer,0.0120,0.0100,10,Internal verification service,Dealer document verification,Low
+2026-02,Home Equity Line,Branch,0.0080,0.0070,2,Internal verification service,Property and income review,Low
+2026-02,Credit Card,Digital,0.0300,0.0290,18,Vendor CardTrust,Identity and device verification,Low
+2026-03,Unsecured Personal Loan,Digital,0.0250,0.0480,47,Vendor VerifiCore,Payroll & Bank Verification,High
+2026-03,Auto Loan,Dealer,0.0120,0.0100,9,Internal verification service,Dealer document verification,Low
+2026-03,Home Equity Line,Branch,0.0080,0.0070,3,Internal verification service,Property and income review,Low
+2026-03,Credit Card,Digital,0.0300,0.0290,20,Vendor CardTrust,Identity and device verification,Low
+2026-04,Unsecured Personal Loan,Digital,0.0250,0.0210,21,Vendor VerifiCore,Payroll & Bank Verification,Low
+2026-04,Auto Loan,Dealer,0.0120,0.0090,8,Internal verification service,Dealer document verification,Low
+2026-04,Home Equity Line,Branch,0.0080,0.0070,2,Internal verification service,Property and income review,Low
+2026-04,Credit Card,Digital,0.0300,0.0280,17,Vendor CardTrust,Identity and device verification,Low
