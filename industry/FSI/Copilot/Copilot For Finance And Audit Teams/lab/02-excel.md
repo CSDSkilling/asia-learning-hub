@@ -181,7 +181,7 @@ Ask Copilot to add two Yes or No flag columns. Then ask which hand-entered (Manu
 
 1. Open `04_Audit_Analytics.xlsx` in Excel, saved in OneDrive with AutoSave on.
 2. Select the General_Ledger sheet, then click Copilot.
-3. Paste the first prompt and press Send. Then paste the follow-up.
+3. Paste the first prompt and press Send. Then paste the follow-ups.
 
 **Prompt**
 
@@ -189,10 +189,18 @@ Ask Copilot to add two Yes or No flag columns. Then ask which hand-entered (Manu
 Add a column called Self_Approved that shows Yes when Prepared By equals Approved By, and a column called Late_Posting that shows Yes when Posting Time is after 20:00.
 ```
 
-**Follow-up**
+**Follow-up 1**
 
 ```text
 How many Manual journals are both self-approved and posted late? List them with Journal ID, Description and Local Amount.
+```
+
+**Follow-up 2**
+
+Check whether anyone posted entries around midnight or early morning, and whether `Late_Posting` (after 20:00) covers those hours.
+
+```text
+Is there any late posting in the midnight or early morning? show me the proof
 ```
 
 **Look for:** Formula columns you can check row by row
