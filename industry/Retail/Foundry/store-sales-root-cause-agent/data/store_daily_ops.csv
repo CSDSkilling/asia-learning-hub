@@ -1,0 +1,113 @@
+week,date,store_id,store_name,footwear_delivery_status,store_foot_traffic,footwear_dept_lead
+2025-W19,2025-05-05,S101,Harbor Central,none_due,1140,HC-02
+2025-W19,2025-05-05,S102,Pine Street,none_due,895,PS-01
+2025-W19,2025-05-05,S103,Riverside,none_due,830,DL-01
+2025-W19,2025-05-05,S104,Hillcrest,none_due,1006,HL-01
+2025-W19,2025-05-06,S101,Harbor Central,complete,1154,HC-01
+2025-W19,2025-05-06,S102,Pine Street,complete,995,PS-02
+2025-W19,2025-05-06,S103,Riverside,complete,855,DL-02
+2025-W19,2025-05-06,S104,Hillcrest,complete,1012,HL-02
+2025-W19,2025-05-07,S101,Harbor Central,none_due,1198,HC-02
+2025-W19,2025-05-07,S102,Pine Street,none_due,978,PS-01
+2025-W19,2025-05-07,S103,Riverside,none_due,862,DL-01
+2025-W19,2025-05-07,S104,Hillcrest,none_due,1086,HL-01
+2025-W19,2025-05-08,S101,Harbor Central,none_due,1243,HC-02
+2025-W19,2025-05-08,S102,Pine Street,none_due,1035,PS-01
+2025-W19,2025-05-08,S103,Riverside,none_due,907,DL-02
+2025-W19,2025-05-08,S104,Hillcrest,none_due,1049,HL-01
+2025-W19,2025-05-09,S101,Harbor Central,complete,1466,HC-01
+2025-W19,2025-05-09,S102,Pine Street,complete,1253,PS-02
+2025-W19,2025-05-09,S103,Riverside,complete,1078,DL-01
+2025-W19,2025-05-09,S104,Hillcrest,complete,1296,HL-02
+2025-W19,2025-05-10,S101,Harbor Central,none_due,1751,HC-02
+2025-W19,2025-05-10,S102,Pine Street,none_due,1462,PS-01
+2025-W19,2025-05-10,S103,Riverside,none_due,1319,DL-02
+2025-W19,2025-05-10,S104,Hillcrest,none_due,1578,HL-01
+2025-W19,2025-05-11,S101,Harbor Central,none_due,1623,HC-01
+2025-W19,2025-05-11,S102,Pine Street,none_due,1290,PS-02
+2025-W19,2025-05-11,S103,Riverside,none_due,1194,DL-01
+2025-W19,2025-05-11,S104,Hillcrest,none_due,1420,HL-02
+2025-W20,2025-05-12,S101,Harbor Central,none_due,1109,HC-01
+2025-W20,2025-05-12,S102,Pine Street,none_due,955,PS-02
+2025-W20,2025-05-12,S103,Riverside,none_due,842,DL-02
+2025-W20,2025-05-12,S104,Hillcrest,none_due,1013,HL-02
+2025-W20,2025-05-13,S101,Harbor Central,complete,1211,HC-02
+2025-W20,2025-05-13,S102,Pine Street,complete,933,PS-01
+2025-W20,2025-05-13,S103,Riverside,partial,869,DL-02
+2025-W20,2025-05-13,S104,Hillcrest,complete,1021,HL-01
+2025-W20,2025-05-14,S101,Harbor Central,none_due,1183,HC-01
+2025-W20,2025-05-14,S102,Pine Street,none_due,987,PS-02
+2025-W20,2025-05-14,S103,Riverside,none_due,877,DL-01
+2025-W20,2025-05-14,S104,Hillcrest,none_due,1012,HL-02
+2025-W20,2025-05-15,S101,Harbor Central,none_due,1285,HC-01
+2025-W20,2025-05-15,S102,Pine Street,none_due,1038,PS-02
+2025-W20,2025-05-15,S103,Riverside,none_due,909,DL-02
+2025-W20,2025-05-15,S104,Hillcrest,none_due,1089,HL-02
+2025-W20,2025-05-16,S101,Harbor Central,complete,1526,HC-02
+2025-W20,2025-05-16,S102,Pine Street,complete,1213,PS-01
+2025-W20,2025-05-16,S103,Riverside,missed,1102,DL-03
+2025-W20,2025-05-16,S104,Hillcrest,complete,1337,HL-01
+2025-W20,2025-05-17,S101,Harbor Central,none_due,1818,HC-01
+2025-W20,2025-05-17,S102,Pine Street,none_due,1419,PS-02
+2025-W20,2025-05-17,S103,Riverside,none_due,1305,DL-01
+2025-W20,2025-05-17,S104,Hillcrest,none_due,1561,HL-02
+2025-W20,2025-05-18,S101,Harbor Central,none_due,1576,HC-02
+2025-W20,2025-05-18,S102,Pine Street,none_due,1263,PS-01
+2025-W20,2025-05-18,S103,Riverside,none_due,1175,DL-03
+2025-W20,2025-05-18,S104,Hillcrest,none_due,1374,HL-01
+2025-W21,2025-05-19,S101,Harbor Central,none_due,1137,HC-02
+2025-W21,2025-05-19,S102,Pine Street,none_due,960,PS-01
+2025-W21,2025-05-19,S103,Riverside,none_due,825,DL-02
+2025-W21,2025-05-19,S104,Hillcrest,none_due,1013,HL-01
+2025-W21,2025-05-20,S101,Harbor Central,complete,1215,HC-01
+2025-W21,2025-05-20,S102,Pine Street,complete,920,PS-02
+2025-W21,2025-05-20,S103,Riverside,complete,865,DL-01
+2025-W21,2025-05-20,S104,Hillcrest,complete,1000,HL-02
+2025-W21,2025-05-21,S101,Harbor Central,none_due,1172,HC-02
+2025-W21,2025-05-21,S102,Pine Street,none_due,962,PS-01
+2025-W21,2025-05-21,S103,Riverside,none_due,861,DL-03
+2025-W21,2025-05-21,S104,Hillcrest,none_due,1010,HL-01
+2025-W21,2025-05-22,S101,Harbor Central,none_due,1256,HC-02
+2025-W21,2025-05-22,S102,Pine Street,none_due,990,PS-01
+2025-W21,2025-05-22,S103,Riverside,none_due,898,DL-02
+2025-W21,2025-05-22,S104,Hillcrest,none_due,1080,HL-01
+2025-W21,2025-05-23,S101,Harbor Central,partial,1496,HC-01
+2025-W21,2025-05-23,S102,Pine Street,complete,1237,PS-02
+2025-W21,2025-05-23,S103,Riverside,partial,1089,DL-01
+2025-W21,2025-05-23,S104,Hillcrest,complete,1267,HL-02
+2025-W21,2025-05-24,S101,Harbor Central,none_due,1778,HC-02
+2025-W21,2025-05-24,S102,Pine Street,none_due,1411,PS-01
+2025-W21,2025-05-24,S103,Riverside,none_due,1294,DL-03
+2025-W21,2025-05-24,S104,Hillcrest,none_due,1587,HL-01
+2025-W21,2025-05-25,S101,Harbor Central,none_due,1609,HC-01
+2025-W21,2025-05-25,S102,Pine Street,none_due,1333,PS-02
+2025-W21,2025-05-25,S103,Riverside,none_due,1189,DL-02
+2025-W21,2025-05-25,S104,Hillcrest,none_due,1360,HL-02
+2025-W22,2025-05-26,S101,Harbor Central,none_due,1104,HC-01
+2025-W22,2025-05-26,S102,Pine Street,none_due,952,PS-02
+2025-W22,2025-05-26,S103,Riverside,none_due,848,DL-03
+2025-W22,2025-05-26,S104,Hillcrest,none_due,1016,HL-02
+2025-W22,2025-05-27,S101,Harbor Central,complete,1208,HC-02
+2025-W22,2025-05-27,S102,Pine Street,partial,980,PS-01
+2025-W22,2025-05-27,S103,Riverside,missed,873,DL-01
+2025-W22,2025-05-27,S104,Hillcrest,complete,1018,HL-01
+2025-W22,2025-05-28,S101,Harbor Central,none_due,1183,HC-01
+2025-W22,2025-05-28,S102,Pine Street,none_due,975,PS-02
+2025-W22,2025-05-28,S103,Riverside,none_due,886,DL-02
+2025-W22,2025-05-28,S104,Hillcrest,none_due,1022,HL-02
+2025-W22,2025-05-29,S101,Harbor Central,none_due,1283,HC-01
+2025-W22,2025-05-29,S102,Pine Street,none_due,996,PS-02
+2025-W22,2025-05-29,S103,Riverside,none_due,922,DL-03
+2025-W22,2025-05-29,S104,Hillcrest,none_due,1045,HL-02
+2025-W22,2025-05-30,S101,Harbor Central,complete,1530,HC-02
+2025-W22,2025-05-30,S102,Pine Street,complete,1176,PS-01
+2025-W22,2025-05-30,S103,Riverside,partial,1093,DL-01
+2025-W22,2025-05-30,S104,Hillcrest,complete,1270,HL-01
+2025-W22,2025-05-31,S101,Harbor Central,none_due,1812,HC-01
+2025-W22,2025-05-31,S102,Pine Street,none_due,1410,PS-02
+2025-W22,2025-05-31,S103,Riverside,none_due,1320,DL-03
+2025-W22,2025-05-31,S104,Hillcrest,none_due,1546,HL-02
+2025-W22,2025-06-01,S101,Harbor Central,none_due,1649,HC-02
+2025-W22,2025-06-01,S102,Pine Street,none_due,1289,PS-01
+2025-W22,2025-06-01,S103,Riverside,none_due,1166,DL-02
+2025-W22,2025-06-01,S104,Hillcrest,none_due,1369,HL-01
