@@ -67,9 +67,9 @@ The demo creates no agents, projects, deployments, APIs, databases, or front end
 
 ## Start the demo
 
-> **Next:** open [setup.md](setup.md#before-you-start) and follow it from top to bottom. You will sign in, configure an existing Foundry project, run the investigation, and interpret the report.
+> **Next:** open [SETUP.md](SETUP.md#before-you-start) and follow it from top to bottom. You will sign in, configure an existing Foundry project, run the investigation, and interpret the report.
 
-You need Windows PowerShell, Python 3.11 or later, Azure CLI, and a Foundry project with a model deployment that supports tool calling through the Responses API. **Model requests incur charges.**
+You need Python 3.11 or later, Azure CLI, and a Foundry project with a model deployment that supports tool calling through the Responses API (Windows PowerShell/CMD or macOS/Linux bash/zsh). **Model requests incur charges.**
 
 ## Data and related material
 

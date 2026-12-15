@@ -1,15 +1,15 @@
 # Credit Delinquency Root-Cause Agent: Setup
 
-[繁體中文（台灣）](docs/zh-tw/setup.md) | [简体中文](docs/zh-cn/setup.md) | [日本語](docs/ja-jp/setup.md) | [한국어](docs/ko-kr/setup.md)
+[繁體中文（台灣）](docs/zh-tw/SETUP.md) | [简体中文](docs/zh-cn/SETUP.md) | [日本語](docs/ja-jp/SETUP.md) | [한국어](docs/ko-kr/SETUP.md)
 
-Follow this guide in one Windows PowerShell terminal, running each command block in order. By the end, you will have run the investigation and read its report.
+Follow this guide in one terminal (Windows PowerShell, Windows Command Prompt, or macOS/Linux bash/zsh), running each command block in order. By the end, you will have run the investigation and read its report.
 
 ## Before you start
 
 ### What you need
 
-- **Windows computer:** The commands are for Windows PowerShell and are not tested on macOS or Linux.
-- **Tools:** Python 3.11 or later, Azure CLI, and VS Code with this repository cloned or downloaded. Open PowerShell in the repository root, the folder containing `industry`.
+- **Operating system and terminal:** Commands are provided for Windows (PowerShell and Command Prompt) and macOS/Linux (bash/zsh). Windows PowerShell is the primary tested environment for this case; macOS and Linux commands follow standard POSIX and Python `venv` conventions and have not been live-tested on macOS or Linux.
+- **Tools:** Python 3.11 or later (on Debian/Ubuntu Linux, also install `python3-venv` so `venv` and `ensurepip` are available), Azure CLI, and VS Code with this repository cloned or downloaded. Open a terminal in the repository root, the folder containing `industry`.
 - **A Foundry project and model deployment** that support tool calling through the Responses API. The demo calls an existing model and does not create a project, deployment, or published agent. If needed, follow [Set up Microsoft Foundry resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources), [Create a project](https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects), and [Deploy models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments).
 - **Access assigned by the project owner:**
   - **Foundry User** on the project to run the demo.
@@ -32,13 +32,13 @@ Project creation, model deployment, and role assignment are administrator tasks.
 
 **Why:** The demo uses your Azure sign-in and does not use an API key.
 
-```powershell
+```sh
 az login
 ```
 
 Confirm the account:
 
-```powershell
+```sh
 az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 ```
 
@@ -61,26 +61,75 @@ If needed, see [Get your project connection details](https://learn.microsoft.com
 
 **Why:** The Python tools validate and aggregate the 4,000 synthetic loans, read the two past reviews, and run the sequential workflow. A local virtual environment keeps these packages separate from other projects.
 
-From the repository root, enter this case's `source` folder:
+From the repository root, enter this case's `source` folder, verify Python 3.11 or later, create `.venv`, and activate it directly using the block for your OS and shell:
+
+**Windows (PowerShell):**
 
 ```powershell
-Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-python --version
-python -m venv .venv
+if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
+    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
+    python --version
+    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
+    if ($? -and $LASTEXITCODE -eq 0) {
+        python -m venv .venv
+        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
+    }
+} else {
+    Write-Error 'Run this command from the repository root (the folder containing industry).'
+}
 ```
 
-The printed Python version must be 3.11 or later. Then install and check the pinned packages:
+> If PowerShell blocks `Activate.ps1` due to execution policy, allow scripts for the current terminal session only and re-run activation:
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> .\.venv\Scripts\Activate.ps1
+> ```
+>
+> If corporate Group Policy still blocks PowerShell scripts, open **Windows Command Prompt** and follow the **Windows (Command Prompt)** blocks for steps 3 through 5.
+
+**Windows (Command Prompt):**
+
+```bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
+  python3 --version && \
+  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
+  python3 -m venv .venv && \
+  source .venv/bin/activate
+```
+
+> On Debian/Ubuntu Linux, if `python3 -m venv .venv` reports missing `venv` or `ensurepip`, install the matching `python3-venv` package first, then either stay in `source` and run `python3 -m venv .venv && source .venv/bin/activate`, or return to the repository root and re-run the full block.
+
+Confirm your terminal prompt shows `(.venv)`, then install and check the pinned packages:
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**Check:** The last line says **No broken requirements found.** Stay in the `source` folder for steps 4 and 5.
+**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
+```
+
+**Check:** Your terminal prompt shows `(.venv)` and the last line says **No broken requirements found.** Stay in the `source` folder with `.venv` active for steps 4 and 5. If you open a new terminal later, return to `source` and re-run your OS activation command before step 5.
 
 ### 4. Enter your project details
 
 **Why:** The demo reads the project endpoint and model deployment from a local `.env` file that is ignored by Git.
+
+Create `.env` if it does not already exist, then open it:
+
+**Windows (PowerShell):**
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
@@ -89,7 +138,21 @@ if (-not (Test-Path -LiteralPath .env)) {
 notepad.exe .env
 ```
 
-Replace both `<...>` placeholders, save, and close Notepad:
+**Windows (Command Prompt):**
+
+```bat
+if not exist .env copy .env.example .env
+notepad .env
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+[ -f .env ] || cp .env.example .env
+code .env
+```
+
+If `code` is not on your `PATH`, open `.env` in your preferred text editor. Replace both `<...>` placeholders, save, and close the editor:
 
 ```dotenv
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
@@ -108,10 +171,10 @@ The model receives this fixed question:
 Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 origination vintage of Contoso Bank's Digital Unsecured Personal Loan portfolio, and what should we verify before changing underwriting rules?
 ```
 
-This command sends **billable model requests**:
+Confirm you are in the `source` folder and your terminal prompt shows `(.venv)` (if you opened a new terminal, reactivate `.venv` using your OS command from step 3). This command sends **billable model requests**:
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+```sh
+python main.py
 ```
 
 The run sends compact tool evidence and the two past-review records to the Foundry model; it does not send all 4,000 raw loan rows.
@@ -153,12 +216,12 @@ You can explain the leading hypothesis, its evidence limit, and the next check. 
 
 If you are the peer verifying this demo, follow this guide without help and complete the table. Record preparation time (steps 1-4) and run time (step 5) separately; there is no pass/fail time target.
 
-**Your environment:** Windows version: ____ | Python (`python --version`): ____ | Model deployment name/type: ____
+**Your environment:** OS & shell: ____ | Python (`python --version` / `python3 --version`): ____ | Model deployment name/type: ____
 
 | # | Check | Pass/Fail | Notes |
 |---:|---|---|---|
 | 1 | You understood the prerequisites and had a Foundry project, a tool-calling model deployment, required access, and charge approval. | | |
-| 2 | Steps 1-4 completed without help: Azure sign-in, package installation, `pip check`, and `.env` saved. | | |
+| 2 | Steps 1-4 completed without help: Azure sign-in, `.venv` activation, package installation, `pip check`, and `.env` saved. | | |
 | 3 | Step 5 printed `Local inputs checked...` and then one report. | | |
 | 4 | The report has exactly the five required headings. | | |
 | 5 | The monthly values match `20/1,000`, `25/1,000`, `48/1,000`, and `21/1,000`. | | |
@@ -180,7 +243,8 @@ Read the final line first.
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint` | Use the project endpoint from step 2, not a portal-page URL. |
 | `loan_originations.csv: require 4,000 rows...` or another data-validation message | Restore the supplied case files unchanged and check [DATA_DICTIONARY.md](DATA_DICTIONARY.md). |
 | `The supplied CSV files must not contain null values.` | Re-download or restore the three CSV files unchanged. |
-| `Azure CLI not found on path` | Install Azure CLI, open a new PowerShell terminal, and repeat step 1. |
+| `Azure CLI not found on path` | Install Azure CLI, open a new terminal, and repeat step 1. |
+| `ModuleNotFoundError` (for example, `No module named 'agent_framework'`) | Confirm you are in `source`, reactivate `.venv` using your OS command from step 3, and verify `(.venv)` appears in your prompt. |
 
 Then run step 5 again only after the cause is fixed.
 
@@ -190,11 +254,19 @@ Confirm that step 1 shows the tenant that owns the project and that the owner as
 
 ### Package installation errors
 
-From the case's `source` folder, retry:
+From the case's `source` folder with `(.venv)` active (if corporate PowerShell Group Policy blocks `Activate.ps1`, switch to Windows Command Prompt and follow steps 3–5), retry:
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
+```
+
+**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
 ```
 
 The packages are pinned to tested versions. The Foundry integration includes a preview `azure-ai-inference` dependency. If the organizational package source cannot find a pinned version, confirm that the version exists on public PyPI and use an organization-approved source instead of changing the version.

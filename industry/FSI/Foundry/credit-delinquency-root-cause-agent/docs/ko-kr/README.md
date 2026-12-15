@@ -67,9 +67,9 @@ Python 도구가 숫자를 계산하고 검증하므로 모델이 원시 행에�
 
 ## 데모 시작
 
-> **다음 단계:** [setup.md](setup.md)를 열고 처음부터 끝까지 진행합니다. 로그인하고, 기존 Foundry 프로젝트를 구성하고, 조사를 실행하고, 보고서를 해석하게 됩니다.
+> **다음 단계:** [SETUP.md](SETUP.md)를 열고 처음부터 끝까지 진행합니다. 로그인하고, 기존 Foundry 프로젝트를 구성하고, 조사를 실행하고, 보고서를 해석하게 됩니다.
 
-Windows PowerShell, Python 3.11 이상, Azure CLI와 Responses API를 통한 도구 호출을 지원하는 모델 배포가 포함된 Foundry 프로젝트가 필요합니다. **모델 요청에는 요금이 부과됩니다.**
+Python 3.11 이상, Azure CLI, Responses API를 통한 도구 호출을 지원하는 모델 배포가 있는 Foundry 프로젝트가 필요합니다(Windows PowerShell/CMD 또는 macOS/Linux bash/zsh). **모델 요청에는 요금이 부과됩니다.**
 
 ## 데이터 및 관련 자료
 

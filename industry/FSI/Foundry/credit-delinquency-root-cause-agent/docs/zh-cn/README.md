@@ -67,9 +67,9 @@ Python 工具负责计算和验证数字，因此模型不会根据原始记录�
 
 ## 开始演示
 
-> **下一步：** 打开 [setup.md](setup.md)，从头到尾按顺序执行。您将登录、配置现有 Foundry 项目、运行调查并解释报告。
+> **下一步：** 打开 [SETUP.md](SETUP.md)，从头到尾按顺序执行。您将登录、配置现有 Foundry 项目、运行调查并解释报告。
 
-您需要 Windows PowerShell、Python 3.11 或更高版本、Azure CLI，以及包含支持通过 Responses API 进行工具调用的模型部署的 Foundry 项目。**模型请求会产生费用。**
+您需要 Python 3.11 或更高版本、Azure CLI，以及包含支持通过 Responses API 进行工具调用的模型部署的 Foundry 项目（Windows PowerShell/CMD 或 macOS/Linux bash/zsh）。**模型请求会产生费用。**
 
 ## 数据和相关资料
 
