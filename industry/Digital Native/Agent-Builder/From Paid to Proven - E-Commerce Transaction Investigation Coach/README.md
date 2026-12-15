@@ -2,11 +2,11 @@
 
 FlashDrop, a fictional 10-minute grocery delivery platform, has a peculiar problem during an Alphonso mango flash sale: **two customers successfully pay for the last box, but only one order is confirmed**. The second customer's inventory reservation expires before a delayed payment webhook is processed. The customer sees a payment-success notification but no order. Should FlashDrop refund, reallocate stock, or wait for reconciliation?
 
-It's **19 November 2026, 19:05 IST** in the workshop story. Incident **GB-2048** is open. The Marketplace Operations shift wants a quick answer, but payment status, order status, stock allocation and refund approval are separate decisions.
+In the **Workshop** , Incident **GB-2048** is open. The Marketplace Operations shift wants a quick answer, but payment status, order status, stock allocation and refund approval are separate decisions.
 
 > All organisations, customer references, transactions, policies and events are fictional. This is a **guided agent-building workshop**, not a live payments or inventory integration. The agent provides recommendations and drafts only.
 
-> **Platform:** Microsoft 365 Copilot **Agent Builder** (declarative agent). This README is for Microsoft 365 Copilot Agent Builder, not Copilot Studio.
+> **Platform:** Microsoft 365 Copilot **Agent Builder** (declarative agent).
 
 > **Important Agent Builder boundary:** Agent Builder is intended for straightforward declarative agents. It does not author actions that integrate external services. This workshop therefore uses uploaded files, instructions and starter prompts only; there are no payment, inventory, order, Power Automate, Dataverse, HTTP or custom-connector actions.
 
@@ -86,7 +86,7 @@ These times are illustrative; knowledge indexing and tenant permissions can exte
 
 ## Step 2 — Create the agent in Microsoft 365 Copilot Agent Builder
 
-This workshop uses **Agent Builder in Microsoft 365 Copilot**. It does not use the Copilot Studio authoring canvas.
+This workshop is built entirely in **Agent Builder in Microsoft 365 Copilot**.
 
 1. Open [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat) using your work account.
 2. In the left navigation, select **New agent**. If the navigation is different in your tenant, look for the agent creation entry in Microsoft 365 Copilot.
