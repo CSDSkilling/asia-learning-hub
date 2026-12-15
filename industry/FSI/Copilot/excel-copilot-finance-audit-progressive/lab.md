@@ -1,3 +1,5 @@
+**Language:** **English (Primary)** · [简体中文](./locales/zh-CN/lab.md) · [繁體中文](./locales/zh-TW/lab.md) · [日本語](./locales/ja/lab.md) · [한국어](./locales/ko/lab.md)
+
 [Overview](./README.md) · **Lab guide** · [Prompt pack](./prompt-pack.md) · [Instructor guide](./instructor-guide.md)
 
 # Progressive Excel Copilot finance audit lab

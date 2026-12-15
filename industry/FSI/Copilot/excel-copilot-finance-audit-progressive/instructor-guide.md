@@ -1,3 +1,5 @@
+**Language:** **English (Primary)** · [简体中文](./locales/zh-CN/instructor-guide.md) · [繁體中文](./locales/zh-TW/instructor-guide.md) · [日本語](./locales/ja/instructor-guide.md) · [한국어](./locales/ko/instructor-guide.md)
+
 [Overview](./README.md) · [Lab guide](./lab.md) · [Prompt pack](./prompt-pack.md) · **Instructor guide**
 
 # Instructor guide

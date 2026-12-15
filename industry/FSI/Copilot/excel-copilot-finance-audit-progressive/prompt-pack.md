@@ -1,3 +1,5 @@
+**Language:** **English (Primary)** · [简体中文](./locales/zh-CN/prompt-pack.md) · [繁體中文](./locales/zh-TW/prompt-pack.md) · [日本語](./locales/ja/prompt-pack.md) · [한국어](./locales/ko/prompt-pack.md)
+
 # Excel Copilot finance-audit progressive prompt pack
 
 Use with the [README](./README.md), [lab](./lab.md), and [instructor guide](./instructor-guide.md).

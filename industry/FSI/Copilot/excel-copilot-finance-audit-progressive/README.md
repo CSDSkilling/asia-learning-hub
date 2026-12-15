@@ -1,3 +1,5 @@
+**Language:** **English (Primary)** · [简体中文](./locales/zh-CN/README.md) · [繁體中文](./locales/zh-TW/README.md) · [日本語](./locales/ja/README.md) · [한국어](./locales/ko/README.md)
+
 # Microsoft 365 Copilot in Excel — Progressive Finance & Audit Demo
 
 > [!WARNING]
@@ -43,17 +45,19 @@ flowchart LR
 
 ### 60-minute main path
 
-| Phase | Time | What it showcases | Runbook |
-| --- | ---: | --- | --- |
-| Preparation | 6 min | Open the main workbook, confirm access and AutoSave, then cover the prompt formula and three habits. | [Lab](./lab.md) |
-| 1. Understand | 3 min — demo/warm-up | Orient to sheets, fields, period, currency and review scope. | [Lab](./lab.md) |
-| 2. Highlight, Filter & Sort | 4 min — demo/warm-up | Surface a high-value shortlist and organise candidate entries. | [Lab](./lab.md) |
-| 3. Formula Flags & Explain | 11 min — hands-on | Create repeatable risk flags and ask Copilot to explain the formula logic. | [Lab](./lab.md) |
-| 4. PivotTable & Chart | 9 min — hands-on | Summarise monthly activity and expose the December **Manual** spike. | [Lab](./lab.md) |
-| 5. Exceptions & Vendors | 12 min — hands-on | Verify duplicate, split and round-number patterns, then enrich with vendor status. | [Lab](./lab.md) |
-| 6. Top 5 & Review | 9 min — hands-on | Prioritise the strongest findings and record them in `Audit_Findings`. | [Lab](./lab.md) |
-| Final review | 6 min — review | Check sources, status labels, answer-key alignment and next actions. | [Lab](./lab.md) |
-| **Total** | **60 min** | **6 min preparation + 7 min demo/warm-up + 41 min hands-on + 6 min review.** | |
+Follow the step-by-step [Lab guide](./lab.md) (with ready-to-copy prompts in [Prompt pack](./prompt-pack.md)) for all stages below:
+
+| Phase | Time | What it showcases |
+| --- | ---: | --- |
+| Preparation | 6 min | Open the main workbook, confirm access and AutoSave, then cover the prompt formula and three habits. |
+| 1. Understand | 3 min — demo/warm-up | Orient to sheets, fields, period, currency and review scope. |
+| 2. Highlight, Filter & Sort | 4 min — demo/warm-up | Surface a high-value shortlist and organise candidate entries. |
+| 3. Formula Flags & Explain | 11 min — hands-on | Create repeatable risk flags and ask Copilot to explain the formula logic. |
+| 4. PivotTable & Chart | 9 min — hands-on | Summarise monthly activity and expose the December **Manual** spike. |
+| 5. Exceptions & Vendors | 12 min — hands-on | Verify duplicate, split and round-number patterns, then enrich with vendor status. |
+| 6. Top 5 & Review | 9 min — hands-on | Prioritise the strongest findings and record them in `Audit_Findings`. |
+| Final review | 6 min — review | Check sources, status labels, answer-key alignment and next actions. |
+| **Total** | **60 min** | **6 min preparation + 7 min demo/warm-up + 41 min hands-on + 6 min review.** |
 
 Optional post-demo extensions:
 
@@ -87,6 +91,7 @@ By the end, the presenter/team produces:
 | [`./instructor-guide.md`](./instructor-guide.md) | Facilitation cues, pacing and review guidance. |
 | [`./data-files/04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx) | **409 KB**; 3,600 GL + 450 Expenses + 25 Vendors + 16 Employees + Budget vs Actual + `Audit_Findings` + `Trainer_Answer_Key`. |
 | [`./data-files/05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**; Optional C only. |
+| Localised docs (`./locales/`) | English (root) is the primary version. Translations: [简体中文](./locales/zh-CN/README.md) · [繁體中文](./locales/zh-TW/README.md) · [日本語](./locales/ja/README.md) · [한국어](./locales/ko/README.md). |
 
 ## Quick reference
 
