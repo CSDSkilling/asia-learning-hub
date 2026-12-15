@@ -66,17 +66,10 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 **Windows (PowerShell):**
 
 ```powershell
-if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
-    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-    python --version
-    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
-    if ($? -and $LASTEXITCODE -eq 0) {
-        python -m venv .venv
-        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
-    }
-} else {
-    Write-Error 'Run this command from the repository root (the folder containing industry).'
-}
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 > PowerShell의 실행 정책 때문에 `Activate.ps1`이 차단되면 현재 터미널 세션에만 스크립트 실행을 허용하고 활성화를 다시 실행합니다.
@@ -91,37 +84,30 @@ if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause
 **Windows (명령 프롬프트):**
 
 ```bat
-cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
 **macOS / Linux (bash / zsh):**
 
 ```bash
-cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
-  python3 --version && \
-  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
-  python3 -m venv .venv && \
-  source .venv/bin/activate
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 > Debian/Ubuntu Linux에서 `python3 -m venv .venv` 실행 시 `venv` 또는 `ensurepip`이 없다는 메시지가 표시되면 먼저 해당 Python 버전에 맞는 `python3-venv` 패키지를 설치한 다음, `source` 폴더에 머문 채 `python3 -m venv .venv && source .venv/bin/activate`를 실행하거나 리포지토리 루트로 돌아가 전체 블록을 다시 실행합니다.
 
-터미널 프롬프트에 `(.venv)`가 표시되는지 확인한 다음 고정된 패키지를 설치하고 확인합니다.
+터미널 프롬프트에 `(.venv)`가 표시되는지 확인한 다음 고정된 패키지를 설치합니다.
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**Windows (명령 프롬프트) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
-```
-
-**확인:** 터미널 프롬프트에 `(.venv)`가 표시되고 마지막 줄에 **No broken requirements found.**가 표시됩니다. 4단계와 5단계에서는 `.venv`를 활성화한 채로 `source` 폴더에 머무릅니다. 나중에 새 터미널을 열었다면 `source`로 돌아가 3단계의 OS 활성화 명령을 다시 실행한 후 5단계를 진행합니다.
+**확인:** 터미널 프롬프트에 `(.venv)`가 표시되고 패키지 설치가 오류 없이 완료됩니다. 4단계와 5단계에서는 `.venv`를 활성화한 채로 `source` 폴더에 머무릅니다. 나중에 새 터미널을 열었다면 `source`로 돌아가 3단계의 OS 활성화 명령을 다시 실행한 후 5단계를 진행합니다.
 
 ### 4. 프로젝트 세부 정보 입력
 
@@ -221,7 +207,7 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | # | 확인 | 합격/불합격 | 참고 |
 |---:|---|---|---|
 | 1 | 필수 조건을 이해했으며 Foundry 프로젝트, 도구 호출 모델 배포, 필요한 액세스 권한, 요금 발생 승인이 있습니다. | | |
-| 2 | 도움 없이 1-4단계를 완료했습니다: Azure 로그인, `.venv` 활성화, 패키지 설치, `pip check`, `.env` 저장. | | |
+| 2 | 도움 없이 1-4단계를 완료했습니다: Azure 로그인, `.venv` 활성화, 패키지 설치, `.env` 저장. | | |
 | 3 | 5단계에서 `Local inputs checked...`가 출력된 다음 보고서 하나가 출력되었습니다. | | |
 | 4 | 보고서에 정확히 다섯 개의 필수 제목이 있습니다. | | |
 | 5 | 월별 값이 `20/1,000`, `25/1,000`, `48/1,000`, `21/1,000`과 일치합니다. | | |
@@ -256,17 +242,8 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 사례의 `source` 폴더에서 `(.venv)`를 활성화한 상태로 다음 명령을 다시 실행합니다(회사 PowerShell 그룹 정책이 `Activate.ps1`을 차단하면 Windows 명령 프롬프트로 전환하여 3~5단계를 따릅니다).
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
-```
-
-**Windows (명령 프롬프트) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
 ```
 
 패키지는 테스트된 버전으로 고정되어 있습니다. Foundry 통합에는 미리 보기 `azure-ai-inference` 종속성이 포함됩니다. 조직 패키지 원본에서 고정된 버전을 찾을 수 없으면 공개 PyPI에 해당 버전이 있는지 확인하고, 버전을 변경하는 대신 조직에서 승인한 원본을 사용하십시오.
