@@ -1,11 +1,12 @@
 # Quality Root-Cause Agent: Setup
 
-Follow this guide from top to bottom in one Windows PowerShell terminal. By the end you will have run the investigation and read its report. You copy one command block at a time; signing in, entering your project details, and reading the report need your input.
+Follow this guide in one Windows PowerShell terminal, running each command block in order. By the end, you will have run the investigation and read its report.
 
 ## Before you start
 
 ### What you need
 
+- **Windows computer:** The commands in this guide are for Windows PowerShell and are not tested on macOS or Linux.
 - **Tools:** Python 3.11 or later (tested with 3.14), Azure CLI, and VS Code with this repository cloned or downloaded. Open a PowerShell terminal in the repository root, the `asia-learning-hub` folder, and use it for every step.
 - **A Foundry project and a model deployment** that support tool calling through the Responses API. The demo uses an existing project and does not create one. If you have none, create them once with [Set up Microsoft Foundry resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources); see also [Create a project](https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects) and [Deploy models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments).
 - **Access**, assigned by the project owner:
@@ -56,7 +57,7 @@ If you cannot find them, see [Get your project connection details](https://learn
 
 ### 3. Install the Python packages
 
-**Why:** The demo's Python tools read the factory records and run the three roles. A virtual environment keeps its packages separate from your other projects.
+**Why:** The demo needs Python packages to read the factory records and run the three agent roles. A virtual environment keeps these packages separate from your other projects.
 
 From the repository root, go to the demo's `source` folder and create the virtual environment:
 
@@ -65,7 +66,7 @@ Set-Location -LiteralPath '.\industry\Manufacturing-Mobility\Foundry\Quality Roo
 if (Test-Path -LiteralPath .\main.py) { python --version; python -m venv .venv }
 ```
 
-The version printed should be 3.11 or later. Then install the packages. The dependency check runs only if the installation succeeds:
+The version printed should be 3.11 or later. Then install the packages. The installation can take several minutes (about 6 minutes on one test computer) and prints progress while it works, so wait for it to finish. The dependency check runs only if the installation succeeds:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -118,7 +119,7 @@ This command **sends billable requests to the model** and takes about 90 seconds
 Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 ```
 
-The three roles run one after another without any input from you. When the report appears, go on to step 6 instead of running the command again.
+The three roles run one after another without any input from you. When the report appears, go on to step 6 instead of running the command again. If a red `Traceback` appears instead, see [Troubleshooting](#a-red-traceback-error-in-step-5).
 
 ### 6. Read the report
 
@@ -130,9 +131,9 @@ First, confirm the weekly pass rates in the report: W40 97.5%, W41 96.9%, W42 93
 
 | What the report finds | What it means | What to check next |
 |---|---|---|
-| Hotter shifts had lower pass rates, and W43 recovered when temperatures came back down. | Oven heating is the leading lead to investigate, not a proven cause. | Verify the sensors and the product's full temperature-over-time curve. |
+| Hotter shifts had lower pass rates, and W43 recovered when temperatures came back down. | The evidence points to oven heating, but does not establish it as the cause. | Verify the sensors and the product's full temperature-over-time curve. |
 | SP-002 stayed in use during the W43 recovery. | The paste batch alone does not explain the drop, but it may interact with the heating conditions. | Review the batch's test results and compare batches under matched conditions. |
-| OP-04 did not work any high-defect W42 shift. | Little supports blaming the new operator. This does not rule out every operator effect. | Review training and assignments, comparing similar operating conditions. |
+| OP-04 did not work any high-defect W42 shift. | The records do not support the new operator as the main explanation. This does not rule out every operator effect. | Review training and assignments, comparing similar operating conditions. |
 | The 2025 oven case fits; the 2024 connector case has a different cause. | A past case can guide the checks but cannot prove today's cause. | Collect current defect and process evidence. |
 
 A complete report has five sections: **Summary**, **Ranked hypotheses**, **Evidence gaps**, **Next checks**, and **Decision boundary**. Its claims cite files, fields, or past-report sections. Spot-check a few against the [weekly quality data](data/quality_supplier_risk.csv) (`First Pass Yield Actual`), the [shift records](data/process_parameters.csv), and the past cases from [2025](knowledge/rca_2025_reflow_profile_drift.md) and [2024](knowledge/rca_2024_connector_misalignment.md).
@@ -149,6 +150,8 @@ You can explain the leading hypothesis, the evidence that limits it, and the nex
 #### Tester checklist
 
 If you are the peer verifying this demo, follow the guide without help and fill in the table. Record preparation time (steps 1-4) and run time (step 5) separately in the notes; there is no pass/fail time target.
+
+**Your environment (fill in first):** Operating system: ____ | Python version (`python --version`): ____ | Model deployment (model name and deployment type): ____
 
 | # | Check | Pass/Fail | Notes |
 |---|---|---|---|
@@ -168,6 +171,18 @@ If you are the peer verifying this demo, follow the guide without help and fill 
 The sections below are reference material, not additional steps.
 
 ## Troubleshooting
+
+### A red "Traceback" error in step 5
+
+If the program stops with a traceback, **read the final line** to identify the problem. The table below lists common setup errors and how to fix them.
+
+| Last line says | What to do |
+|---|---|
+| `Set FOUNDRY_PROJECT_ENDPOINT to a real value` or `Set FOUNDRY_MODEL to a real value` | `.env` still has a `<...>` placeholder or an empty value. Repeat step 4, replace both values, and save the file. |
+| `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint` | You entered a portal page address. Use the project endpoint from step 2, in the form `https://<resource-name>.services.ai.azure.com/api/projects/<project-name>`. |
+| `Azure CLI not found on path` | Install Azure CLI, open a new PowerShell terminal, and repeat step 1. |
+
+Then run the command in step 5 again.
 
 ### Sign-in or permission errors
 

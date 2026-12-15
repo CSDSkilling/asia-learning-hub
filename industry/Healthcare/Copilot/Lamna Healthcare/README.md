@@ -43,38 +43,119 @@ All files are in the [`data-files`](data-files/) folder:
 
 ## Stage 2 - Clean and analyze the discharge cohort in Excel
 Open **Lamna_Care_Transitions_Cohort_Demo.xlsx** (sheet **Patient Cohort**).
+<br>
 
 ### Use case 1: Detect data issues
 >Inspect this table for data quality issues: inconsistent labels, missing values, duplicate Patient_ID, text stored as numbers or dates, and implausible values. Create a review table showing the row, column, issue and recommended handling. Do not change the source data yet.
+<br>
 
 ### Use case 2: Build the intervention cohort
 Run the following prompt in **Edit** mode:
 >Propose a care-transitions intervention cohort in a new worksheet named "Care Transitions Cohort". Include only patients with two or more post-discharge contacts, a Transition_Status of Gap, an active eligible program, Consent_To_Contact = Yes, not flagged vulnerable, and not discharged to a skilled nursing facility. Create separate exception lists for programs costing more than $250 per patient and for vulnerable patients with two or more contacts. Add a summary of the selection criteria.
+<br>
 
 >Highlight patients with a readmission risk score of 75 or higher in light red, and create a clustered column chart showing the number of Low, Medium and High risk patients.
+<br>
+
+### Use case 3: Explore patterns and outliers
+>Analyze the "Care Transitions Cohort" and identify the three most important patterns or outliers that the Director should investigate. For each finding, explain which columns support it and why it may matter.
+<br>
+
+### Use case 4: Create a visual summary
+>Using the "Care Transitions Cohort", recommend an appropriate chart to compare readmission risk across the cohort. Create the chart and provide a short explanation of the insight it highlights.
+<br>
+
+### Use case 5: Highlight the cohort
+>Highlight the patients requiring exception handling in yellow.
+<br>
+
 
 ## Stage 3 - Create the intervention brief in Word
-- **Create draft:** Attach the policy, quality summary, capacity report and the Excel file:
+
+### Use case 1: Create the intervention brief
+Attach the policy, quality summary, capacity report and the Excel file:
+
 >Using the attached documents and the "Care Transitions Cohort" worksheet, draft a two-page intervention brief for the Director of Care Transitions with these sections: Decision requested, Patient and operational problem, Evidence, Proposed seven-day cohort, Eligible programs, Exclusions and exception handling, Human approvals and governance controls, Measurement plan, Open decisions and owners. Clearly distinguish confirmed facts, analytical indicators and recommendations.
+<br>
 
 Save the file as "**Lamna Care Transitions Intervention Brief.docx**".
+<br>
 
-- **Refine and summarize**
+### Use case 2: Refine and summarize
 >Review this brief for senior-management readability: put the decision in the opening paragraph, reduce technical detail, move assumptions to an appendix, and keep all approval, consent, vulnerable-patient and audit controls. Then write an executive summary of no more than 150 words.
+<br>
+
+### Use case 3: Edit selected content with Copilot
+Select the **Decision requested** section and use **Edit with Copilot**:
+
+>Convert the selected decision points into a concise table with columns for Decision, Owner, Evidence, and Approval Required. Preserve the meaning and all governance requirements.
+<br>
+
+### Use case 4: Chat about the document
+Use Copilot Chat to understand and review the document:
+
+>What are the three areas in this document that a senior leader is most likely to challenge? For each one, explain what information in the document could be used to respond.
+<br>
+
+### Use case 5: Translate the document for localization
+>Translate the entire document to Japanese. 
+<br>
+
 
 ## Stage 4 - Convert the brief into an executive presentation
-- **Create draft:** Open an existing presentation with the right template and attach the brief:
->Create a seven-slide executive presentation from the attached brief with a patient journey visual and KPI cards: Decision required, Readmission problem and impact, Patient journey from discharge to readmission, Evidence from the cohort, Seven-day intervention workflow, Governance and approvals, Measures of success and next steps. Use the styles of the current presentation.
 
-- **Review and refine**
+### Use case 1: Create the executive presentation
+Open an existing presentation with the right template and attach the brief:
+
+>Create a seven-slide executive presentation from the attached brief with a patient journey visual and KPI cards: Decision required, Readmission problem and impact, Patient journey from discharge to readmission, Evidence from the cohort, Seven-day intervention workflow, Governance and approvals, Measures of success and next steps. Use the styles of the current presentation.
+<br>
+
+### Use case 2: Review and refine
 >Review this deck as the Director of Care Transitions. Identify slides with too much detail, claims not supported by the brief, missing decisions, and governance controls that should be more visible.
+<br>
+
+### Use case 3: Add a slide with Copilot
+>Using the content in this presentation, add a new slide that summarizes the three decisions requiring executive approval. Keep it concise and consistent with the existing presentation style.
+<br>
+
+### Use case 4: Summarize the presentation
+>Summarize this entire presentation and create a one slide.
+<br>
+
+### Use case 5: Identify improvements to the deck
+>Review the presentation for executive readability. Identify slides that contain too much text, duplicated information or unclear messages, and recommend specific changes that would make the presentation easier to deliver to senior leadership.
+<br>
+
 
 ## Stage 5 - Coordinate approvals in Outlook
-- **Create draft:** Attach the brief:
->Draft an email to Care Transitions, Pharmacy, Data Governance, Compliance and Finance summarizing the attached brief and requesting approval. Ask each team to confirm: Care Transitions - scope and ownership; Pharmacy - reconciliation visit capacity including weekend cover; Data Governance - consent, vulnerable-patient and data-handling controls; Compliance - patient communication conditions; Finance - approval thresholds and estimated cost range.
 
-- **Review and refine**
+### Use case 1: Draft the approval email
+Attach the brief:
+
+>Draft an email to Care Transitions, Pharmacy, Data Governance, Compliance and Finance summarizing the attached brief and requesting approval. Ask each team to confirm: Care Transitions - scope and ownership; Pharmacy - reconciliation visit capacity including weekend cover; Data Governance - consent, vulnerable-patient and data-handling controls; Compliance - patient communication conditions; Finance - approval thresholds and estimated cost range.
+<br>
+
+### Use case 2: Review and refine the email
 >Rewrite the email in under 180 words. Keep each team's requested decision explicit and easy to scan, in a professional, neutral tone.
+<br>
+
+### Use case 3: Get coaching on the email
+Before sending the email, use **Coaching by Copilot** to review the message.
+
+>Review the email for tone, clarity and reader sentiment. Check whether the requested actions are sufficiently explicit and whether each stakeholder can quickly understand the decision they need to make. Apply relevant recommendations before sending.
+<br>
+
+### Use case 4: Prepare for the approval meeting
+Use Copilot to prepare for the upcoming care-transitions approval meeting:
+
+>Prepare me for the upcoming care-transitions approval meeting. Summarize the relevant email conversations and meeting context, the key decisions required, unresolved questions, commitments already made, and topics that require agreement during the meeting.
+<br>
+
+### Use case 5: Personalize the drafting experience
+Open **Settings** in Copilot and demonstrate **Draft Instructions** or personalization.
+
+>Configure drafting instructions so that emails to senior healthcare stakeholders are concise, professional and action-oriented, with requested decisions clearly separated and easy to scan. Then use Copilot to draft the approval email again and compare the result with the original.
+<br>
 
 ## Stage 6 - Align and follow through in Teams
 Run a short live huddle (read the transcript aloud with Copilot recording enabled), or use `Teams_Huddle_Transcript.docx` and `Teams_Channel_Thread.docx` as fallbacks.
