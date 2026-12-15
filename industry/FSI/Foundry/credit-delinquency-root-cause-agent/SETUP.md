@@ -66,17 +66,10 @@ From the repository root, enter this case's `source` folder, verify Python 3.11 
 **Windows (PowerShell):**
 
 ```powershell
-if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
-    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-    python --version
-    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
-    if ($? -and $LASTEXITCODE -eq 0) {
-        python -m venv .venv
-        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
-    }
-} else {
-    Write-Error 'Run this command from the repository root (the folder containing industry).'
-}
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 > If PowerShell blocks `Activate.ps1` due to execution policy, allow scripts for the current terminal session only and re-run activation:
@@ -91,37 +84,30 @@ if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause
 **Windows (Command Prompt):**
 
 ```bat
-cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
 **macOS / Linux (bash / zsh):**
 
 ```bash
-cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
-  python3 --version && \
-  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
-  python3 -m venv .venv && \
-  source .venv/bin/activate
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 > On Debian/Ubuntu Linux, if `python3 -m venv .venv` reports missing `venv` or `ensurepip`, install the matching `python3-venv` package first, then either stay in `source` and run `python3 -m venv .venv && source .venv/bin/activate`, or return to the repository root and re-run the full block.
 
-Confirm your terminal prompt shows `(.venv)`, then install and check the pinned packages:
+Confirm your terminal prompt shows `(.venv)`, then install the pinned packages:
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
-```
-
-**Check:** Your terminal prompt shows `(.venv)` and the last line says **No broken requirements found.** Stay in the `source` folder with `.venv` active for steps 4 and 5. If you open a new terminal later, return to `source` and re-run your OS activation command before step 5.
+**Check:** Your terminal prompt shows `(.venv)` and package installation completes without errors. Stay in the `source` folder with `.venv` active for steps 4 and 5. If you open a new terminal later, return to `source` and re-run your OS activation command before step 5.
 
 ### 4. Enter your project details
 
@@ -221,7 +207,7 @@ If you are the peer verifying this demo, follow this guide without help and comp
 | # | Check | Pass/Fail | Notes |
 |---:|---|---|---|
 | 1 | You understood the prerequisites and had a Foundry project, a tool-calling model deployment, required access, and charge approval. | | |
-| 2 | Steps 1-4 completed without help: Azure sign-in, `.venv` activation, package installation, `pip check`, and `.env` saved. | | |
+| 2 | Steps 1-4 completed without help: Azure sign-in, `.venv` activation, package installation, and `.env` saved. | | |
 | 3 | Step 5 printed `Local inputs checked...` and then one report. | | |
 | 4 | The report has exactly the five required headings. | | |
 | 5 | The monthly values match `20/1,000`, `25/1,000`, `48/1,000`, and `21/1,000`. | | |
@@ -256,17 +242,8 @@ Confirm that step 1 shows the tenant that owns the project and that the owner as
 
 From the case's `source` folder with `(.venv)` active (if corporate PowerShell Group Policy blocks `Activate.ps1`, switch to Windows Command Prompt and follow steps 3–5), retry:
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
-```
-
-**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
 ```
 
 The packages are pinned to tested versions. The Foundry integration includes a preview `azure-ai-inference` dependency. If the organizational package source cannot find a pinned version, confirm that the version exists on public PyPI and use an organization-approved source instead of changing the version.

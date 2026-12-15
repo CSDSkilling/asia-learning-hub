@@ -66,17 +66,10 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 **Windows (PowerShell):**
 
 ```powershell
-if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
-    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-    python --version
-    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
-    if ($? -and $LASTEXITCODE -eq 0) {
-        python -m venv .venv
-        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
-    }
-} else {
-    Write-Error 'Run this command from the repository root (the folder containing industry).'
-}
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 > 実行ポリシーにより PowerShell が `Activate.ps1` をブロックする場合は、現在のターミナル セッションだけスクリプトを許可してから、アクティブ化を再実行します。
@@ -91,37 +84,30 @@ if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause
 **Windows (Command Prompt):**
 
 ```bat
-cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
 **macOS / Linux (bash / zsh):**
 
 ```bash
-cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
-  python3 --version && \
-  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
-  python3 -m venv .venv && \
-  source .venv/bin/activate
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 > Debian/Ubuntu Linux で `python3 -m venv .venv` を実行した際に `venv` または `ensurepip` が見つからないと報告された場合は、先に対応する `python3-venv` パッケージをインストールしてから、`source` フォルダーのまま `python3 -m venv .venv && source .venv/bin/activate` を実行するか、リポジトリ ルートに戻ってブロック全体を再実行してください。
 
-ターミナル プロンプトに `(.venv)` と表示されることを確認してから、固定バージョンのパッケージをインストールして確認します。
+ターミナル プロンプトに `(.venv)` と表示されることを確認してから、固定バージョンのパッケージをインストールします。
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
-```
-
-**確認：** ターミナル プロンプトに `(.venv)` と表示され、最終行に **No broken requirements found.** と表示されます。手順 4 と 5 では、`.venv` をアクティブにしたまま `source` フォルダーに留まってください。後で新しいターミナルを開いた場合は、`source` に戻り、手順 5 の前にお使いの OS に対応するアクティブ化コマンドを再実行してください。
+**確認：** ターミナル プロンプトに `(.venv)` と表示され、パッケージのインストールがエラーなく完了します。手順 4 と 5 では、`.venv` をアクティブにしたまま `source` フォルダーに留まってください。後で新しいターミナルを開いた場合は、`source` に戻り、手順 5 の前にお使いの OS に対応するアクティブ化コマンドを再実行してください。
 
 ### 4. プロジェクト情報を入力する
 
@@ -221,7 +207,7 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | # | 確認 | 合格／不合格 | メモ |
 |---:|---|---|---|
 | 1 | 前提条件を理解し、Foundry プロジェクト、ツール呼び出し可能なモデル デプロイ、必要なアクセス権、料金発生の承認がある。 | | |
-| 2 | 支援なしで手順 1-4 を完了した：Azure サインイン、`.venv` のアクティブ化、パッケージ インストール、`pip check`、`.env` の保存。 | | |
+| 2 | 支援なしで手順 1-4 を完了した：Azure サインイン、`.venv` のアクティブ化、パッケージ インストール、`.env` の保存。 | | |
 | 3 | 手順 5 で `Local inputs checked...` に続いて 1 つのレポートが出力された。 | | |
 | 4 | レポートに必要な 5 つの見出しが正確に含まれる。 | | |
 | 5 | 月次値が `20/1,000`、`25/1,000`、`48/1,000`、`21/1,000` と一致する。 | | |
@@ -256,17 +242,8 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 `source` フォルダーで `(.venv)` をアクティブにしてから再試行します（企業の PowerShell グループ ポリシーにより `Activate.ps1` がブロックされる場合は、Windows コマンド プロンプトに切り替えて手順 3 から 5 に従います）。
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
-```
-
-**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
 ```
 
 パッケージはテスト済みバージョンに固定されています。Foundry 統合にはプレビュー版の `azure-ai-inference` 依存関係が含まれます。組織のパッケージ ソースで固定バージョンが見つからない場合は、そのバージョンが公開 PyPI に存在することを確認し、バージョンを変更せず、組織が承認したソースを使用してください。

@@ -66,17 +66,10 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 **Windows (PowerShell):**
 
 ```powershell
-if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
-    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-    python --version
-    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
-    if ($? -and $LASTEXITCODE -eq 0) {
-        python -m venv .venv
-        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
-    }
-} else {
-    Write-Error 'Run this command from the repository root (the folder containing industry).'
-}
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 > 如果 PowerShell 因执行策略阻止运行 `Activate.ps1`，请仅为当前终端会话允许脚本，然后再次运行激活命令：
@@ -91,37 +84,30 @@ if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause
 **Windows (Command Prompt):**
 
 ```bat
-cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source
+python --version
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
 **macOS / Linux (bash / zsh):**
 
 ```bash
-cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
-  python3 --version && \
-  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
-  python3 -m venv .venv && \
-  source .venv/bin/activate
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 > 在 Debian/Ubuntu Linux 上，如果 `python3 -m venv .venv` 报告缺少 `venv` 或 `ensurepip`，请先安装对应的 `python3-venv` 包，然后留在 `source` 文件夹运行 `python3 -m venv .venv && source .venv/bin/activate`，或返回存储库根目录重新运行完整命令块。
 
-确认终端提示符显示 `(.venv)`，然后安装并检查锁定的包：
+确认终端提示符显示 `(.venv)`，然后安装锁定的包：
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
-```
-
-**检查：** 终端提示符显示 `(.venv)`，且最后一行显示 **No broken requirements found.** 执行步骤 4 和 5 时，请继续停留在 `source` 文件夹中并保持 `.venv` 处于活动状态。如果之后打开了新终端，请先返回 `source`，并在步骤 5 之前重新运行适用于您的操作系统的激活命令。
+**检查：** 终端提示符显示 `(.venv)`，且包安装完成没有错误。 执行步骤 4 和 5 时，请继续停留在 `source` 文件夹中并保持 `.venv` 处于活动状态。如果之后打开了新终端，请先返回 `source`，并在步骤 5 之前重新运行适用于您的操作系统的激活命令。
 
 ### 4. 输入项目详细信息
 
@@ -221,7 +207,7 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | # | 检查项 | 通过／不通过 | 备注 |
 |---:|---|---|---|
 | 1 | 您理解先决条件，并拥有 Foundry 项目、支持工具调用的模型部署、所需访问权限和费用批准。 | | |
-| 2 | 无需帮助即完成步骤 1-4：Azure 登录、`.venv` 激活、包安装、`pip check` 和 `.env` 保存。 | | |
+| 2 | 无需帮助即完成步骤 1-4：Azure 登录、`.venv` 激活、包安装和 `.env` 保存。 | | |
 | 3 | 步骤 5 输出 `Local inputs checked...`，然后输出一份报告。 | | |
 | 4 | 报告恰好包含五个必需标题。 | | |
 | 5 | 月度数值与 `20/1,000`、`25/1,000`、`48/1,000` 和 `21/1,000` 一致。 | | |
@@ -256,17 +242,8 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 从案例的 `source` 文件夹重试，并确保 `(.venv)` 处于活动状态（如果公司 PowerShell 组策略阻止 `Activate.ps1`，请切换到 Windows 命令提示符并按照步骤 3-5 操作）：
 
-**Windows (PowerShell):**
-
-```powershell
+```sh
 python -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { python -m pip check }
-```
-
-**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
-
-```bash
-python -m pip install -r requirements.txt && python -m pip check
 ```
 
 这些包已锁定到经过测试的版本。Foundry 集成包含预览版 `azure-ai-inference` 依赖项。如果组织包来源找不到锁定版本，请确认该版本存在于公开 PyPI，然后使用组织批准的来源，而不要更改版本。
