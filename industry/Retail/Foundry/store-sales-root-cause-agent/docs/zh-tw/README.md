@@ -1,6 +1,6 @@
 # Store Sales Root-Cause Agent（門市銷售根本原因分析 Agent）
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [한국어](README.ko-KR.md)
+[English](../../README.md) | [繁體中文](../zh-tw/README.md) | [简体中文](../zh-cn/README.md) | [日本語](../ja-jp/README.md) | [한국어](../ko-kr/README.md)
 
 **從銷售下滑到調查計畫：** 這是一個簡短的 Python 示範，由三個執行於 Microsoft Foundry 模型上的 AI 角色，協助 Juniper Lane 區域營運主管（Regional Operations Lead）了解 Riverside 門市鞋類（Footwear）銷售為何急遽下滑。
 
@@ -8,7 +8,7 @@
 
 ## 業務情境
 
-Juniper Lane 既有的 [Weekly Store Performance & Promotion Review](../../Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review/README.md) 已經呈現**發生了什麼事**。在 2025-W19 至 2025-W22 期間，Riverside 鞋類銷售在 W20 急遽下滑，並持續低於每週 `$54,000` 的目標：
+Juniper Lane 既有的 [Weekly Store Performance & Promotion Review](../../../../Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review/README.md) 已經呈現**發生了什麼事**。在 2025-W19 至 2025-W22 期間，Riverside 鞋類銷售在 W20 急遽下滑，並持續低於每週 `$54,000` 的目標：
 
 | 報告週別 | 鞋類淨銷售額 | 目標達成率 |
 |---|---:|---:|
@@ -73,11 +73,11 @@ Riverside 門市在 W22 的回饋指出，顧客詢問較寬的尺寸，且有�
 
 | 檔案 | 筆數 | 內容 |
 |---|---:|---|
-| [store_weekly_sales.csv](data/store_weekly_sales.csv) | 64 | 四間門市的每週銷售額、目標、銷量、毛利率與促銷標記 |
-| [promo_calendar.csv](data/promo_calendar.csv) | 3 | 鞋類、服飾與廚房用品的促銷期間 |
-| [store_feedback.csv](data/store_feedback.csv) | 5 | 門市意見，包括 Riverside 在 W22 提出的尺寸供貨回饋 |
-| [footwear_daily_inventory_sales.csv](data/footwear_daily_inventory_sales.csv) | 2,240 | 五個款式、四個尺寸群組的每日庫存、到貨、銷量與淨銷售額 |
-| [store_daily_ops.csv](data/store_daily_ops.csv) | 112 | 每日鞋類配送車狀態、進店人流與鞋類部門組長 |
+| [store_weekly_sales.csv](../../data/store_weekly_sales.csv) | 64 | 四間門市的每週銷售額、目標、銷量、毛利率與促銷標記 |
+| [promo_calendar.csv](../../data/promo_calendar.csv) | 3 | 鞋類、服飾與廚房用品的促銷期間 |
+| [store_feedback.csv](../../data/store_feedback.csv) | 5 | 門市意見，包括 Riverside 在 W22 提出的尺寸供貨回饋 |
+| [footwear_daily_inventory_sales.csv](../../data/footwear_daily_inventory_sales.csv) | 2,240 | 五個款式、四個尺寸群組的每日庫存、到貨、銷量與淨銷售額 |
+| [store_daily_ops.csv](../../data/store_daily_ops.csv) | 112 | 每日鞋類配送車狀態、進店人流與鞋類部門組長 |
 
 新增的每日庫存資料，依每間門市、每個款式、每個尺寸群組各自遵循一條連續的帳冊。週二／週五的補貨、現貨供應、銷量與淨銷售額彼此連動，而不是各自獨立產生的彙總數字。主力尺寸與大尺寸／寬楦的需求被刻意設計得夠真實、值得調查，但這些紀錄仍是合成的教學資料。
 
@@ -95,7 +95,7 @@ Riverside 門市在 W22 的回饋指出，顧客詢問較寬的尺寸，且有�
 | 2025-05-17 | 0 | 0 | 0 | 無預定配送 |
 | 2025-05-18 | 0 | 0 | 0 | 無預定配送 |
 
-欄位定義、白話名詞對照、驗證規則與佐證界線，請參閱 [DATA_DICTIONARY.md](DATA_DICTIONARY.md)（英文，為技術參考的唯一來源）。報告也會讀取[尺寸配貨先例](knowledge/review_2024_size_curve_allocation.md)與[促銷陳列反例](knowledge/review_2024_promo_display_mismatch.md)。
+欄位定義、白話名詞對照、驗證規則與佐證界線，請參閱 [DATA_DICTIONARY.md](../../DATA_DICTIONARY.md)（英文，為技術參考的唯一來源）。報告也會讀取[尺寸配貨先例](../../knowledge/review_2024_size_curve_allocation.md)與[促銷陳列反例](../../knowledge/review_2024_promo_display_mismatch.md)。
 
 ## 零售術語對照（簡報者專用）
 
@@ -129,9 +129,9 @@ Riverside 門市在 W22 的回饋指出，顧客詢問較寬的尺寸，且有�
 
 ## 開始示範
 
-請依照 [setup.zh-TW.md](setup.zh-TW.md#開始之前) 中的六個步驟操作。
+請依照 [SETUP.md](SETUP.md#開始之前) 中的六個步驟操作。
 
-您需要 Windows PowerShell、Python、Azure CLI，以及一個已有模型部署的既有 Foundry 專案。**模型要求會產生費用。** 示範程式的輸出與產生的報告皆為英文，詳見 setup 第 5 步。
+您需要 Python 3.11 或更新版本、Azure CLI，以及一個已有模型部署的既有 Foundry 專案（Windows PowerShell/CMD 或 macOS/Linux bash/zsh）。**模型要求會產生費用。** 示範程式的輸出與產生的報告皆為英文，詳見 SETUP.md 第 5 步。
 
 ## 重點整理與說明要點
 

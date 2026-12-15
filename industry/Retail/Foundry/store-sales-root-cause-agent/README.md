@@ -1,6 +1,6 @@
 # Store Sales Root-Cause Agent
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [한국어](README.ko-KR.md)
+[English](README.md) | [繁體中文](docs/zh-tw/README.md) | [简体中文](docs/zh-cn/README.md) | [日本語](docs/ja-jp/README.md) | [한국어](docs/ko-kr/README.md)
 
 **From a sales drop to an investigation plan:** A short Python demo in which
 three AI roles, running on a Microsoft Foundry model, help a Juniper Lane
@@ -169,10 +169,11 @@ The exact prose can vary, but a complete report should:
 
 ## Start the demo
 
-Follow the six steps in [setup.md](setup.md#before-you-start).
+Follow the six steps in [SETUP.md](SETUP.md#before-you-start).
 
-You need Windows PowerShell, Python, Azure CLI, and an existing Foundry
-project with a model deployment. **Model requests incur charges.**
+You need Python 3.11 or later, Azure CLI, an existing Foundry project with a
+model deployment (Windows PowerShell/CMD or macOS/Linux bash/zsh).
+**Model requests incur charges.**
 
 ## Key takeaway and talking point
 

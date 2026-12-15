@@ -1,15 +1,15 @@
 # 店舗売上・根本原因分析エージェント：セットアップガイド
 
-[English](setup.md) | [繁體中文](setup.zh-TW.md) | [简体中文](setup.zh-CN.md) | [日本語](setup.ja-JP.md) | [한국어](setup.ko-KR.md)
+[English](../../SETUP.md) | [繁體中文](../zh-tw/SETUP.md) | [简体中文](../zh-cn/SETUP.md) | [日本語](../ja-jp/SETUP.md) | [한국어](../ko-kr/SETUP.md)
 
-このガイドでは、1 つの Windows PowerShell ターミナル上で各コマンドブロックを順番に実行します。最終的に、Markdown 形式の調査レポートが 1 通出力されます。
+1 つのターミナル（Windows PowerShell、Windows コマンド プロンプト、または macOS/Linux bash/zsh）で、このガイドの各コマンドブロックを順番に実行してください。最終的に、Markdown 形式の調査レポートが 1 通出力されます。
 
 ## 始める前に
 
 ### 必要な環境と前提条件
 
-- **Windows PC：** コマンドは Windows PowerShell 向けであり、macOS や Linux では検証されていません。
-- **ツール：** Python 3.11 以降、Azure CLI、および本リポジトリをクローンまたはダウンロードした VS Code。リポジトリのルート（`asia-learning-hub` フォルダー）で PowerShell を開き、すべてのステップをそのターミナルで実行してください。
+- **オペレーティング システムとターミナル：** Windows（PowerShell およびコマンド プロンプト）と macOS/Linux（bash/zsh）用のコマンドを用意しています。このデモでは Windows PowerShell を主なテスト環境としています。macOS と Linux のコマンドは標準的な POSIX と Python の `venv` 慣例に従っていますが、macOS または Linux で実機テストはしていません。
+- **ツール：** Python 3.11 以降（Debian/Ubuntu Linux では、`venv` と `ensurepip` を利用できるように `python3-venv` をインストールしてください）、Azure CLI、および本リポジトリをクローンまたはダウンロードした VS Code。リポジトリのルート（`asia-learning-hub` フォルダー）でターミナルを開き、すべてのステップをそのターミナルで実行してください。
 - **Foundry プロジェクトとモデルデプロイ：** Responses API 経由のツール呼び出し（tool calling）に対応したモデルデプロイが必要です。このデモは既存のプロジェクトを使用し、プロジェクト、エージェント、デプロイ、またはベクターストアを新規作成しません。
 - **アクセス権限：**
   - モデルワークフローを実行するための、Foundry プロジェクトに対する **Foundry User** ロール。
@@ -31,13 +31,13 @@
 
 **目的：** Azure サインイン認証を利用することで、API キーをローカルに保存しないようにします。
 
-```powershell
+```sh
 az login
 ```
 
 サインイン完了後、アカウント情報を確認します。
 
-```powershell
+```sh
 az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 ```
 
@@ -55,25 +55,52 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 
 ### 3. Python パッケージをインストールする
 
-リポジトリのルートから以下を実行します。
+リポジトリのルートからこのケースの `source` フォルダーに移動し、Python 3.11 以降であることを確認して `.venv` を作成し、お使いの OS とシェルに対応するブロックを使用してアクティブ化します。
+
+**Windows (PowerShell):**
 
 ```powershell
-Set-Location -LiteralPath '.\industry\Retail\Foundry\store-sales-root-cause-agent\source' -ErrorAction Stop
-if (Test-Path -LiteralPath .\main.py) { python --version; python -m venv .venv }
+cd industry\Retail\Foundry\store-sales-root-cause-agent\source
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-表示されるバージョンが 3.11 以降であることを確認します。次に、固定バージョンのパッケージをインストールして整合性をチェックします。
+> PowerShell の実行ポリシーにより `Activate.ps1` がブロックされる場合は、まず `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` を実行してから `.\.venv\Scripts\Activate.ps1` を実行してください。グループ ポリシーにより引き続きブロックされる場合は、Windows コマンド プロンプトを使用してステップ 3～5 を完了してください。
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+**Windows (Command Prompt):**
+
+```bat
+cd industry\Retail\Foundry\store-sales-root-cause-agent\source
+python --version
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-**確認ポイント：** 最終行に **`No broken requirements found.`** と表示されることを確認してください。ステップ 4 と 5 もそのまま `source` フォルダーで実行します。
+**macOS / Linux (bash / zsh):**
+
+```bash
+cd industry/Retail/Foundry/store-sales-root-cause-agent/source
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+> Debian/Ubuntu で `venv` または `ensurepip` が見つからない場合は、先に `python3-venv` をインストールしてください。
+
+ターミナル プロンプトに `(.venv)` が表示されることを確認してから、固定バージョンのパッケージをインストールします。
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+**確認ポイント：** ターミナル プロンプトに `(.venv)` が表示され、パッケージのインストールがエラーなく完了することを確認してください。ステップ 4 と 5 は `.venv` をアクティブにしたまま `source` フォルダーに留まって実行します（新しいターミナルを開いた場合は、先に `source` フォルダーへ戻り、ステップ 3 の OS に対応するコマンドで `.venv` を再アクティブ化してください）。
 
 ### 4. プロジェクト情報を設定する
 
 このデモは、ローカルの `.env` ファイルからプロジェクトエンドポイントとモデルデプロイ名を読み込みます。このファイルは Git の管理対象外（ignored）です。
+
+**Windows (PowerShell):**
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
@@ -81,6 +108,22 @@ if (-not (Test-Path -LiteralPath .env)) {
 }
 notepad.exe .env
 ```
+
+**Windows (Command Prompt):**
+
+```bat
+if not exist .env copy .env.example .env
+notepad .env
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+[ -f .env ] || cp .env.example .env
+code .env
+```
+
+`code` が利用できない場合は、任意のテキスト エディターで `.env` を開いてください。
 
 `<...>` のプレースホルダーをステップ 2 で控えた値にすべて置き換えます。
 
@@ -108,8 +151,10 @@ to the Footwear Refresh promotion?
 
 計算済みの日次根拠、選定した店舗フィードバック、2 件の過去レビュー本文は設定済みの Foundry deployment に送信されます。提供されたケースファイルのみを使用し、実在の顧客・従業員データに置き換えないでください。
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+`source` フォルダーにいて、ターミナル プロンプトに `(.venv)` が表示されていることを確認します（新しいターミナルを開いた場合は、ステップ 3 の OS に対応するコマンドで `.venv` を再アクティブ化してください）。
+
+```sh
+python main.py
 ```
 
 レポートが完了するまで待ってください。デプロイにより 1 回あたり約 2～3 分かかる場合があります。実エラーがない限り、中断して再実行しないでください。
@@ -158,12 +203,12 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 
 別のチームメンバーがこのラボを再現検証する際に使用します。使用した環境と正確なモデルデプロイ名を記録してください。
 
-**環境：** OS：____ | Python バージョン（`python --version`）：____ | モデルデプロイ名：____
+**環境：** OS とシェル：____ | Python バージョン（`python --version` / `python3 --version`）：____ | モデルデプロイ名：____
 
 | # | 確認項目 | 合否 | メモ |
 |---|---|---|---|
 | 1 | 「始める前に」の内容が明確で、プレゼン担当者がプロジェクト、モデルデプロイ、アクセス権限、課金承認を揃えていた。 | | |
-| 2 | `No broken requirements found.` の表示やプレースホルダーのない `.env` 作成を含め、ステップ 1〜4 を自力で完了できた。 | | |
+| 2 | ステップ 1〜4 を自力で完了できた（`.venv` のアクティブ化、パッケージのインストール、プレースホルダーのない `.env` の作成を含む）。 | | |
 | 3 | ステップ 5 で、モデルワークフローの実行前にローカル入力の突合バナーが表示された。 | | |
 | 4 | レポートに必須の 5 セクションがすべて含まれていた。 | | |
 | 5 | W19〜W22 の Riverside 店フットウェア売上が `$51,862`、`$36,161`、`$42,438`、`$35,309` と一致していた。 | | |
@@ -183,8 +228,9 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 |---|---|
 | `Set FOUNDRY_PROJECT_ENDPOINT to a real value` または `Set FOUNDRY_MODEL to a real value` | ステップ 4 をやり直し、両方のプレースホルダーを実値に置き換えてください。 |
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint on services.ai.azure.com.` | ポータルページやその他の host ではなく、`https://<resource-name>.services.ai.azure.com/api/projects/<project-name>` 形式のプロジェクトエンドポイントを使用してください。 |
-| `Timed out waiting for Azure CLI` | プログラムは Azure CLI が token を返すまで最大 60 秒待機します。まず `az account get-access-token --resource https://ai.azure.com --query expiresOn -o tsv` を 1 回実行して、サインイン状態と待ち時間を確認してください。このコマンドが速やかに成功するまで、モデルワークフローを再実行しないでください。 |
+| `Timed out waiting for Azure CLI` | プログラムは Azure CLI が token を返すまで最大 30 秒待機します。まず `az account get-access-token --resource https://ai.azure.com --query expiresOn -o tsv` を 1 回実行して、サインイン状態と待ち時間を確認してください。このコマンドが速やかに成功するまで、モデルワークフローを再実行しないでください。 |
 | `Azure CLI not found on path` または Azure 認証エラーが表示される | Azure CLI をインストールして再度サインインし、正しいサブスクリプションとテナントを確認してください。 |
+| `ModuleNotFoundError`（例：`No module named 'agent_framework'`） | `source` フォルダーにいることを確認し、ステップ 3 のお使いの OS に対応するコマンドで `.venv` を再アクティブ化して、プロンプトに `(.venv)` が表示されることを確認してください。 |
 | データ検証メッセージで特定の CSV 名や行の不整合が示される | 提供された CSV を編集しないでください。ケースを再ダウンロードするか、他のファイルを書き換えない方法で Git から該当ファイルのみを復元してください。 |
 
 ### サインイン、権限、またはクォータのエラー
@@ -193,11 +239,10 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 
 ### パッケージインストールエラー
 
-`source` フォルダーから以下を実行してください。
+`source` フォルダーにいて、`(.venv)` がアクティブな状態で次のコマンドを実行してください。PowerShell のグループ ポリシーで `Activate.ps1` がブロックされる場合は Windows コマンド プロンプトに切り替えてステップ 3～5 を完了してください。
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+```sh
+python -m pip install -r requirements.txt
 ```
 
 パッケージは検証済みのバージョンに固定されています。組織のポリシーで依存関係ソースがブロックされている場合は、デモ用にパッケージバージョンを変更するのではなく、パッケージ管理者に相談してください。

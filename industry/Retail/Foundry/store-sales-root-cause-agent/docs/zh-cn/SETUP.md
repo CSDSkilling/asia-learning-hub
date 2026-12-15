@@ -1,8 +1,8 @@
 # Store Sales Root-Cause Agent：设置
 
-[English](setup.md) | [繁體中文](setup.zh-TW.md) | [简体中文](setup.zh-CN.md) | [日本語](setup.ja-JP.md) | [한국어](setup.ko-KR.md)
+[English](../../SETUP.md) | [繁體中文](../zh-tw/SETUP.md) | [简体中文](../zh-cn/SETUP.md) | [日本語](../ja-jp/SETUP.md) | [한국어](../ko-kr/SETUP.md)
 
-请在同一个 Windows PowerShell 终端中按本指南操作，并按顺序运行每个命令块。最终成果是一份 Markdown 调查报告。
+请在同一个终端（Windows PowerShell、Windows Command Prompt 或 macOS/Linux bash/zsh）按本指南操作，并按顺序运行每个命令块。最终成果是一份 Markdown 调查报告。
 
 **语言提醒：** 本演示的程序输出与生成的报告均为英文，本文档只翻译说明文字；命令、文件路径、环境变量、输出横幅和错误信息一律保留英文原文。
 
@@ -10,8 +10,9 @@
 
 ### 你需要准备的内容
 
-- **Windows 电脑。** 这些命令适用于 Windows PowerShell，未在 macOS 或 Linux 上测试。
-- **工具：** Python 3.11 或更高版本、Azure CLI，以及已克隆或下载本仓库的 VS Code。请在仓库根目录，也就是 `asia-learning-hub` 文件夹中打开 PowerShell，并在每个步骤中都使用它。
+- **操作系统与终端：** 提供 Windows（PowerShell 和 Command Prompt）及 macOS/Linux（bash/zsh）的命令。Windows PowerShell 是本案例主要测试的环境；macOS 和 Linux 命令依据标准 POSIX 与 Python `venv` 惯例提供，尚未在 macOS 或 Linux 实机测试。
+- **工具：** Python 3.11 或更高版本（Debian/Ubuntu Linux 需另外安装 `python3-venv`，以便 `venv` 和 `ensurepip` 可用）、Azure CLI，以及已克隆或下载本仓库的 VS Code。请在仓库根目录，也就是包含 `industry` 的文件夹中打开终端。
+
 - **一个 Foundry 项目和一个模型部署**，且该部署需支持通过 Responses API 进行工具调用。本演示使用现有项目，不会创建项目、智能体、部署或向量存储。
 - **访问权限：**
   - 在 Foundry 项目上具备 **Foundry User** 角色，才能运行模型工作流。
@@ -33,13 +34,13 @@
 
 **原因：** 演示使用你的 Azure 登录身份，因此不会存储 API 密钥。
 
-```powershell
+```sh
 az login
 ```
 
 登录完成后，请确认账号：
 
-```powershell
+```sh
 az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 ```
 
@@ -56,25 +57,54 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 
 ### 3. 安装 Python 包
 
-从仓库根目录开始：
+**原因：** Python 工具会验证并汇总本地零售证据、读取过往复盘，并运行顺序工作流。本地虚拟环境可让这些包与其他项目保持隔离。
+
+请从仓库根目录进入本案例的 `source` 文件夹、确认 Python 3.11 或更高版本、创建 `.venv`，并依据操作系统与 Shell 直接激活：
+
+**Windows (PowerShell)：**
 
 ```powershell
-Set-Location -LiteralPath '.\industry\Retail\Foundry\store-sales-root-cause-agent\source' -ErrorAction Stop
-if (Test-Path -LiteralPath .\main.py) { python --version; python -m venv .venv }
+cd industry\Retail\Foundry\store-sales-root-cause-agent\source
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-显示的版本应为 3.11 或更高版本。请安装固定版本的包并进行检查：
+> 如果执行策略阻止 `Activate.ps1`，请先运行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`，再运行 `.\.venv\Scripts\Activate.ps1`。如果组策略仍然阻止 PowerShell 脚本，请改用 Windows Command Prompt 完成步骤 3–5。
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+**Windows (Command Prompt)：**
+
+```bat
+cd industry\Retail\Foundry\store-sales-root-cause-agent\source
+python --version
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-**确认：** 最后一行显示 **`No broken requirements found.`**。请让终端保持在 `source` 文件夹中，以便执行步骤 4 和 5。
+**macOS / Linux (bash / zsh)：**
+
+```bash
+cd industry/Retail/Foundry/store-sales-root-cause-agent/source
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+> 如果 Debian/Ubuntu 缺少 `venv` 或 `ensurepip`，请先安装 `python3-venv`。
+
+确认终端提示符显示 `(.venv)`，再安装固定版本的包：
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+**确认：** 包安装完成且没有错误时，终端提示符应显示 `(.venv)`。请停留在 `source` 文件夹并保持 `.venv` 激活，以便执行步骤 4 和 5。如果以后打开新终端，请先回到 `source`，再依据操作系统重新激活 `.venv`。
 
 ### 4. 输入项目详细信息
 
 演示会从本地的 `.env` 文件读取项目终结点和模型部署。Git 会忽略此文件。
+
+**Windows (PowerShell)：**
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
@@ -82,6 +112,22 @@ if (-not (Test-Path -LiteralPath .env)) {
 }
 notepad.exe .env
 ```
+
+**Windows (Command Prompt)：**
+
+```bat
+if not exist .env copy .env.example .env
+notepad .env
+```
+
+**macOS / Linux (bash / zsh)：**
+
+```bash
+[ -f .env ] || cp .env.example .env
+code .env
+```
+
+如果找不到 `code`，可用首选文本编辑器打开 `.env`。
 
 将每个 `<...>` 占位符替换为步骤 2 中获得的值：
 
@@ -105,12 +151,12 @@ operations verify before transferring stock to Riverside or adding Riverside
 to the Footwear Refresh promotion?
 ```
 
-此命令会**向模型发送计费请求**：
+请确认当前位于 `source`，且终端提示符显示 `(.venv)`（如果打开了新终端，请依据步骤 3 的操作系统命令重新激活 `.venv`）。此命令会**向模型发送计费请求**：
 
 计算后的每日证据、所选门店反馈和两份过往复盘文本会发送到配置的 Foundry deployment。请只使用提供的案例文件，不要换成真实顾客或员工数据。
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+```sh
+python main.py
 ```
 
 请等待报告完成。一次运行约需 2–3 分钟，具体取决于模型部署；除非出现实际错误，请勿中断后重跑。
@@ -159,12 +205,12 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 
 当另一位团队成员复现此实验时，请使用此检查清单，并记录所用的环境和确切的模型部署。
 
-**环境：** 操作系统：____ | Python 版本（`python --version`）：____ | 模型部署：____
+**环境：** 操作系统与 Shell：____ | Python（`python --version` / `python3 --version`）：____ | 模型部署：____
 
 | # | 检查项 | 通过/未通过 | 备注 |
 |---|---|---|---|
 | 1 | “开始之前”部分说明清楚，且演示者已备好项目、模型部署、访问权限和费用批准。 | | |
-| 2 | 步骤 1-4 无需协助即可完成，包括出现 `No broken requirements found.`，以及不含占位符的 `.env`。 | | |
+| 2 | 步骤 1-4 无需协助即可完成，包括激活 `.venv`、完成包安装，以及不含占位符的 `.env`。 | | |
 | 3 | 步骤 5 在模型工作流之前，先打印出本地输入核对横幅。 | | |
 | 4 | 报告包含全部五个必需部分。 | | |
 | 5 | Riverside 鞋类销售额与 W19-W22 的 `$51,862`、`$36,161`、`$42,438` 和 `$35,309` 相符。 | | |
@@ -184,8 +230,9 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 |---|---|
 | `Set FOUNDRY_PROJECT_ENDPOINT to a real value` 或 `Set FOUNDRY_MODEL to a real value` | 重做步骤 4，并替换两个占位符。 |
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint on services.ai.azure.com.` | 请使用项目终结点，而不是门户页面或其他 host：`https://<resource-name>.services.ai.azure.com/api/projects/<project-name>`。 |
-| `Timed out waiting for Azure CLI` | 程序最多等待 Azure CLI 返回 token 60 秒。请先运行一次 `az account get-access-token --resource https://ai.azure.com --query expiresOn -o tsv` 检查登录状态和延迟；在该命令可迅速成功前，请勿重跑模型工作流。 |
+| `Timed out waiting for Azure CLI` | 程序最多等待 Azure CLI 返回 token 30 秒。请先运行一次 `az account get-access-token --resource https://ai.azure.com --query expiresOn -o tsv` 检查登录状态和延迟；在该命令可迅速成功前，请勿重跑模型工作流。 |
 | 出现 `Azure CLI not found on path` 或 Azure 凭据错误 | 安装 Azure CLI、重新登录，并确认订阅和租户正确。 |
+| `ModuleNotFoundError`（例如 `No module named 'agent_framework'`） | 确认位于 `source`，依据步骤 3 的操作系统命令重新激活 `.venv`，并确认提示符显示 `(.venv)`。 |
 | 数据验证消息指出某个 CSV，或表示数据行无法吻合 | 请勿编辑提供的 CSV。请重新下载此案例，或从 Git 还原该特定文件，且不要使用 CLI 去改写其他文件。 |
 
 ### 登录、权限或配额错误
@@ -194,11 +241,10 @@ Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent...
 
 ### 包安装错误
 
-请在 `source` 文件夹中运行：
+请在 `source` 文件夹且已激活 `(.venv)` 的状态下重试（如果企业的 PowerShell 组策略阻止 `Activate.ps1`，请改用 Windows Command Prompt 并按照步骤 3–5 操作）：
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+```sh
+python -m pip install -r requirements.txt
 ```
 
 这些包已固定为经过测试的版本。如果组织屏蔽了依赖项来源，请联系包管理员，而不要为了演示去更改包版本。

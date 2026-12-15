@@ -1,6 +1,6 @@
 # 店舗売上・根本原因分析エージェント（Store Sales Root-Cause Agent）
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [한국어](README.ko-KR.md)
+[English](../../README.md) | [繁體中文](../zh-tw/README.md) | [简体中文](../zh-cn/README.md) | [日本語](../ja-jp/README.md) | [한국어](../ko-kr/README.md)
 
 **売上急落から調査計画の立案へ：** Microsoft Foundry のモデル上で動作する 3 つの AI ロールが、Juniper Lane の地域オペレーション責任者（Regional Operations Lead）を支援し、Riverside 店におけるフットウェア（Footwear）売上の急落要因を整理する短時間の Python デモです。
 
@@ -9,7 +9,7 @@
 
 ## ビジネスシナリオ
 
-Juniper Lane の既存シナリオ [Weekly Store Performance & Promotion Review](../../Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review/README.md) では、すでに**「何が起きたか」**が把握されています。2025-W19 から 2025-W22 にかけて、Riverside 店のフットウェア売上は W20 で急落し、週間目標の `$54,000` を下回り続けました。
+Juniper Lane の既存シナリオ [Weekly Store Performance & Promotion Review](../../../../Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review/README.md) では、すでに**「何が起きたか」**が把握されています。2025-W19 から 2025-W22 にかけて、Riverside 店のフットウェア売上は W20 で急落し、週間目標の `$54,000` を下回り続けました。
 
 | 対象週 | フットウェア純売上 | 目標達成率 |
 |---|---:|---:|
@@ -74,11 +74,11 @@ CSV をチャット画面に貼り付ける方法は、アドホックな探索�
 
 | ファイル | 行数 | 内容 |
 |---|---:|---|
-| [store_weekly_sales.csv](data/store_weekly_sales.csv) | 64 | 4 店舗の週次売上、目標、販売数、粗利率、プロモーション実施フラグ |
-| [promo_calendar.csv](data/promo_calendar.csv) | 3 | フットウェア、アパレル、キッチン各部門のプロモーション期間 |
-| [store_feedback.csv](data/store_feedback.csv) | 5 | 店舗コメント（Riverside 店の W22 サイズ在庫フィードバックを含む） |
-| [footwear_daily_inventory_sales.csv](data/footwear_daily_inventory_sales.csv) | 2,240 | 5 型番×4 サイズグループの日次在庫、納品数、販売足数、純売上 |
-| [store_daily_ops.csv](data/store_daily_ops.csv) | 112 | 日次のフットウェア便納品状況、来店客数、フットウェア部門責任者 |
+| [store_weekly_sales.csv](../../data/store_weekly_sales.csv) | 64 | 4 店舗の週次売上、目標、販売数、粗利率、プロモーション実施フラグ |
+| [promo_calendar.csv](../../data/promo_calendar.csv) | 3 | フットウェア、アパレル、キッチン各部門のプロモーション期間 |
+| [store_feedback.csv](../../data/store_feedback.csv) | 5 | 店舗コメント（Riverside 店の W22 サイズ在庫フィードバックを含む） |
+| [footwear_daily_inventory_sales.csv](../../data/footwear_daily_inventory_sales.csv) | 2,240 | 5 型番×4 サイズグループの日次在庫、納品数、販売足数、純売上 |
+| [store_daily_ops.csv](../../data/store_daily_ops.csv) | 112 | 日次のフットウェア便納品状況、来店客数、フットウェア部門責任者 |
 
 新しい日次在庫データは、すべての店舗・型番・サイズグループにわたって連続した 1 つの在庫台帳として設計されています。火・金曜の補充納品、在庫有無、販売足数、純売上は独立した集計値ではなく相互に連動しています。標準サイズと大きめ・ワイド幅サイズの需要は調査に耐えうる現実的な設計ですが、あくまで学習用の合成データです。
 
@@ -96,7 +96,7 @@ CSV をチャット画面に貼り付ける方法は、アドホックな探索�
 | 2025-05-17 | 0 | 0 | 0 | No delivery due |
 | 2025-05-18 | 0 | 0 | 0 | No delivery due |
 
-列定義、平易な用語解説、検証ルール、および根拠の境界については、英語の公式技術リファレンスである [DATA_DICTIONARY.md](DATA_DICTIONARY.md) を参照してください。レポート生成時には、[サイズ配分の過去事例](knowledge/review_2024_size_curve_allocation.md) と [プロモーション陳列の反証事例](knowledge/review_2024_promo_display_mismatch.md) も参照されます。
+列定義、平易な用語解説、検証ルール、および根拠の境界については、英語の公式技術リファレンスである [DATA_DICTIONARY.md](../../DATA_DICTIONARY.md) を参照してください。レポート生成時には、[サイズ配分の過去事例](../../knowledge/review_2024_size_curve_allocation.md) と [プロモーション陳列の反証事例](../../knowledge/review_2024_promo_display_mismatch.md) も参照されます。
 
 ## 小売用語集（プレゼン担当者向け）
 
@@ -130,9 +130,9 @@ CSV をチャット画面に貼り付ける方法は、アドホックな探索�
 
 ## デモの開始方法
 
-[setup.ja-JP.md](setup.ja-JP.md#始める前に) の 6 つのステップに従って実行してください。
+[SETUP.md](SETUP.md#始める前に) の 6 つのステップに従って実行してください。
 
-Windows PowerShell、Python、Azure CLI、およびモデルデプロイ済みの既存 Foundry プロジェクトが必要です。**モデルへのリクエストには課金が発生します。**
+Python 3.11 以降、Azure CLI、モデルデプロイ済みの既存 Foundry プロジェクト（Windows PowerShell/CMD または macOS/Linux bash/zsh）が必要です。**モデルへのリクエストには課金が発生します。**
 
 コンソール出力と生成される調査レポートは英語です。
 

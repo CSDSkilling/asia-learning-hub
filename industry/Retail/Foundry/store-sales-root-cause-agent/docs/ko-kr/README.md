@@ -1,6 +1,6 @@
 # 매장 매출 원인 분석 에이전트 (Store Sales Root-Cause Agent)
 
-[English](README.md) | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [한국어](README.ko-KR.md)
+[English](../../README.md) | [繁體中文](../zh-tw/README.md) | [简体中文](../zh-cn/README.md) | [日本語](../ja-jp/README.md) | [한국어](../ko-kr/README.md)
 
 **매출 급락에서 조사 계획 수립까지:** Microsoft Foundry 모델에서 동작하는 세 개의 AI 역할이 Juniper Lane 지역 운영 책임자(Regional Operations Lead)를 지원하여 Riverside 매장의 풋웨어(Footwear) 매출 급락 원인을 분석하는 짧은 Python 데모입니다.
 
@@ -9,7 +9,7 @@
 
 ## 비즈니스 시나리오
 
-Juniper Lane의 기존 [Weekly Store Performance & Promotion Review](../../Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review/README.md) 시나리오에서는 이미 **무슨 일이 일어났는지** 파악되어 있습니다. 2025-W19부터 2025-W22까지 Riverside 매장의 풋웨어 매출은 W20에 급락한 뒤 주간 목표인 `$54,000`을 계속 밑돌았습니다.
+Juniper Lane의 기존 [Weekly Store Performance & Promotion Review](../../../../Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review/README.md) 시나리오에서는 이미 **무슨 일이 일어났는지** 파악되어 있습니다. 2025-W19부터 2025-W22까지 Riverside 매장의 풋웨어 매출은 W20에 급락한 뒤 주간 목표인 `$54,000`을 계속 밑돌았습니다.
 
 | 보고 주차 | 풋웨어 순매출 | 목표 달성률 |
 |---|---:|---:|
@@ -74,11 +74,11 @@ CSV를 채팅창에 붙여 넣는 방식은 일회성 탐색에는 유용할 수
 
 | 파일 | 행 수 | 포함 내용 |
 |---|---:|---|
-| [store_weekly_sales.csv](data/store_weekly_sales.csv) | 64 | 4개 매장의 주간 매출, 목표, 판매 수량, 매출총이익률, 프로모션 진행 여부 |
-| [promo_calendar.csv](data/promo_calendar.csv) | 3 | 풋웨어, 어패럴, 키친 카테고리 프로모션 기간 |
-| [store_feedback.csv](data/store_feedback.csv) | 5 | 매장 코멘트(Riverside 매장의 W22 사이즈 재고 피드백 포함) |
-| [footwear_daily_inventory_sales.csv](data/footwear_daily_inventory_sales.csv) | 2,240 | 5개 스타일 × 4개 사이즈 그룹의 일일 기초 재고, 입고 수량, 판매 수량, 순매출 |
-| [store_daily_ops.csv](data/store_daily_ops.csv) | 112 | 일일 풋웨어 배송 차량 상태, 매장 방문객 수, 풋웨어 부문 담당자 |
+| [store_weekly_sales.csv](../../data/store_weekly_sales.csv) | 64 | 4개 매장의 주간 매출, 목표, 판매 수량, 매출총이익률, 프로모션 진행 여부 |
+| [promo_calendar.csv](../../data/promo_calendar.csv) | 3 | 풋웨어, 어패럴, 키친 카테고리 프로모션 기간 |
+| [store_feedback.csv](../../data/store_feedback.csv) | 5 | 매장 코멘트(Riverside 매장의 W22 사이즈 재고 피드백 포함) |
+| [footwear_daily_inventory_sales.csv](../../data/footwear_daily_inventory_sales.csv) | 2,240 | 5개 스타일 × 4개 사이즈 그룹의 일일 기초 재고, 입고 수량, 판매 수량, 순매출 |
+| [store_daily_ops.csv](../../data/store_daily_ops.csv) | 112 | 일일 풋웨어 배송 차량 상태, 매장 방문객 수, 풋웨어 부문 담당자 |
 
 새로운 일일 재고 데이터는 모든 매장, 스타일, 사이즈 그룹에 대해 연속된 하나의 원장 구조를 따릅니다. 화/금요일 보충 입고, 재고 가용성, 판매 수량, 순매출은 독립적인 요약 수치가 아니라 서로 연동되어 있습니다. 핵심 사이즈와 대형·와이드 사이즈 수요는 실제 조사와 유사하게 설계되었지만 교육용 합성 데이터입니다.
 
@@ -96,7 +96,7 @@ CSV를 채팅창에 붙여 넣는 방식은 일회성 탐색에는 유용할 수
 | 2025-05-17 | 0 | 0 | 0 | No delivery due |
 | 2025-05-18 | 0 | 0 | 0 | No delivery due |
 
-컬럼 정의, 쉬운 용어 설명, 검증 규칙, 근거 경계는 영문 공식 기술 문서인 [DATA_DICTIONARY.md](DATA_DICTIONARY.md)를 참고하세요. 보고서 생성 시 [사이즈 배분 과거 사례](knowledge/review_2024_size_curve_allocation.md)와 [프로모션 진열 반례 사례](knowledge/review_2024_promo_display_mismatch.md)도 함께 참조합니다.
+컬럼 정의, 쉬운 용어 설명, 검증 규칙, 근거 경계는 영문 공식 기술 문서인 [DATA_DICTIONARY.md](../../DATA_DICTIONARY.md)를 참고하세요. 보고서 생성 시 [사이즈 배분 과거 사례](../../knowledge/review_2024_size_curve_allocation.md)와 [프로모션 진열 반례 사례](../../knowledge/review_2024_promo_display_mismatch.md)도 함께 참조합니다.
 
 ## 리테일 용어 사전 (발표자 참고용)
 
@@ -130,9 +130,9 @@ CSV를 채팅창에 붙여 넣는 방식은 일회성 탐색에는 유용할 수
 
 ## 데모 시작하기
 
-[setup.ko-KR.md](setup.ko-KR.md#시작하기-전에)의 6단계를 순서대로 진행하세요.
+[SETUP.md](SETUP.md#시작하기-전에)의 6단계를 순서대로 진행하세요.
 
-Windows PowerShell, Python, Azure CLI, 그리고 모델 배포가 완료된 기존 Foundry 프로젝트가 필요합니다. **모델 요청 시 비용이 발생합니다.**
+Python 3.11 이상, Azure CLI, 모델 배포가 완료된 기존 Foundry 프로젝트(Windows PowerShell/CMD 또는 macOS/Linux bash/zsh)가 필요합니다. **모델 요청 시 비용이 발생합니다.**
 
 콘솔 출력과 생성되는 조사 보고서는 영어입니다.
 
