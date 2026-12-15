@@ -1,15 +1,15 @@
 # Credit Delinquency Root-Cause Agent：設定
 
-[English](../../setup.md) | [繁體中文（台灣）](../zh-tw/setup.md) | [简体中文](../zh-cn/setup.md) | [日本語](../ja-jp/setup.md) | [한국어](../ko-kr/setup.md)
+[English](../../SETUP.md) | [繁體中文（台灣）](../zh-tw/SETUP.md) | [简体中文](../zh-cn/SETUP.md) | [日本語](../ja-jp/SETUP.md) | [한국어](../ko-kr/SETUP.md)
 
-請使用同一個 Windows PowerShell 終端機，依序執行本指南中的每個命令區塊。完成後，您將已執行調查並讀取其報告。
+請在同一個終端機（Windows PowerShell、Windows 命令提示字元或 macOS/Linux bash/zsh）中依照本指南操作，依序執行每個命令區塊。完成後，您將已執行調查並讀取其報告。
 
 ## 開始前
 
 ### 您需要準備的項目
 
-- **Windows 電腦：** 命令適用於 Windows PowerShell，且未在 macOS 或 Linux 上測試。
-- **工具：** Python 3.11 或更新版本、Azure CLI，以及已複製或下載此存放庫的 VS Code。請在存放庫根目錄（也就是包含 `industry` 的資料夾）開啟 PowerShell。
+- **作業系統與終端機：** 本指南提供 Windows（PowerShell 與命令提示字元）以及 macOS/Linux（bash/zsh）的命令。Windows PowerShell 是此案例的主要測試環境；macOS 和 Linux 命令遵循標準 POSIX 與 Python `venv` 慣例，但尚未在 macOS 或 Linux 上實際測試。
+- **工具：** Python 3.11 或更新版本（在 Debian/Ubuntu Linux 上，另請安裝 `python3-venv`，以便使用 `venv` 與 `ensurepip`）、Azure CLI，以及已複製或下載此存放庫的 VS Code。請在存放庫根目錄（也就是包含 `industry` 的資料夾）開啟終端機。
 - **Foundry 專案與模型部署：** 必須支援透過 Responses API 進行工具呼叫。此示範會呼叫既有模型，不會建立專案、部署或已發佈的 agent。如有需要，請參閱 [Set up Microsoft Foundry resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources)、[Create a project](https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects) 和 [Deploy models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments)。
 - **專案擁有者指派的存取權限：**
   - 專案上的 **Foundry User**，以執行示範。
@@ -32,13 +32,13 @@
 
 **原因：** 此示範使用您的 Azure 登入，不使用 API 金鑰。
 
-```powershell
+```sh
 az login
 ```
 
 確認帳戶：
 
-```powershell
+```sh
 az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 ```
 
@@ -61,26 +61,75 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 
 **原因：** Python 工具會驗證並彙總 4,000 筆合成貸款、讀取兩份過往審查，並執行循序工作流程。本機虛擬環境可將這些套件與其他專案分開。
 
-從存放庫根目錄進入此案例的 `source` 資料夾：
+從存放庫根目錄進入此案例的 `source` 資料夾，確認 Python 版本為 3.11 或更新版本、建立 `.venv`，並使用適合您作業系統與 Shell 的命令區塊直接啟用：
+
+**Windows (PowerShell):**
 
 ```powershell
-Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-python --version
-python -m venv .venv
+if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
+    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
+    python --version
+    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
+    if ($? -and $LASTEXITCODE -eq 0) {
+        python -m venv .venv
+        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
+    }
+} else {
+    Write-Error 'Run this command from the repository root (the folder containing industry).'
+}
 ```
 
-列出的 Python 版本必須是 3.11 或更新版本。接著安裝並檢查鎖定的套件：
+> 如果 PowerShell 因執行原則封鎖 `Activate.ps1`，請僅針對目前終端機工作階段允許執行指令碼，然後重新執行啟用命令：
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> .\.venv\Scripts\Activate.ps1
+> ```
+>
+> 如果公司群組原則仍封鎖 PowerShell 指令碼，請開啟 **Windows 命令提示字元**，並依照步驟 3 至 5 中的 **Windows (Command Prompt)** 命令區塊操作。
+
+**Windows (Command Prompt):**
+
+```bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
+  python3 --version && \
+  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
+  python3 -m venv .venv && \
+  source .venv/bin/activate
+```
+
+> 在 Debian/Ubuntu Linux 上，如果 `python3 -m venv .venv` 顯示缺少 `venv` 或 `ensurepip`，請先安裝相符的 `python3-venv` 套件，接著留在 `source` 資料夾執行 `python3 -m venv .venv && source .venv/bin/activate`，或回到存放庫根目錄重新執行完整區塊。
+
+確認終端機提示字元顯示 `(.venv)`，然後安裝並檢查鎖定的套件：
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**檢查：** 最後一行顯示 **No broken requirements found.** 步驟 4 和 5 請持續停留在 `source` 資料夾。
+**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
+```
+
+**檢查：** 終端機提示字元顯示 `(.venv)`，且最後一行顯示 **No broken requirements found.** 在步驟 4 和 5 中，請持續停留於 `source` 資料夾並啟用 `.venv`。如果稍後開啟新的終端機，請返回 `source` 並在步驟 5 前重新執行適合您作業系統的啟用命令。
 
 ### 4. 輸入專案詳細資料
 
 **原因：** 示範會從 Git 忽略的本機 `.env` 檔案讀取專案端點與模型部署。
+
+若 `.env` 尚不存在請建立，然後開啟：
+
+**Windows (PowerShell):**
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
@@ -89,7 +138,21 @@ if (-not (Test-Path -LiteralPath .env)) {
 notepad.exe .env
 ```
 
-取代兩個 `<...>` 預留位置，儲存後關閉「記事本」：
+**Windows (Command Prompt):**
+
+```bat
+if not exist .env copy .env.example .env
+notepad .env
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+[ -f .env ] || cp .env.example .env
+code .env
+```
+
+如果 `code` 不在您的 `PATH` 中，請以慣用的文字編輯器開啟 `.env`。取代兩個 `<...>` 預留位置，儲存後關閉編輯器：
 
 ```dotenv
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
@@ -108,10 +171,10 @@ FOUNDRY_MODEL=<model-deployment-name>
 Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 origination vintage of Contoso Bank's Digital Unsecured Personal Loan portfolio, and what should we verify before changing underwriting rules?
 ```
 
-此命令會傳送**計費模型要求**：
+確認您位於 `source` 資料夾，且終端機提示字元顯示 `(.venv)`（如果開啟了新的終端機，請使用步驟 3 中適合您作業系統的命令重新啟用 `.venv`）。此命令會傳送**計費模型要求**：
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+```sh
+python main.py
 ```
 
 執行會將精簡的工具證據與兩份過往審查傳送到 Foundry 模型；不會送出全部 4,000 筆原始貸款資料列。
@@ -153,12 +216,12 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 若您是驗證此示範的同事，請不借助協助地依照本指南操作並填寫表格。請分別記錄準備時間（步驟 1-4）與執行時間（步驟 5）；沒有通過／不通過的時間目標。
 
-**您的環境：** Windows 版本：____ | Python（`python --version`）：____ | 模型部署名稱／類型：____
+**您的環境：** OS 與 Shell：____ | Python（`python --version` / `python3 --version`）：____ | 模型部署名稱／類型：____
 
 | # | 檢查 | 通過／不通過 | 備註 |
 |---:|---|---|---|
 | 1 | 您了解先決條件，並具備 Foundry 專案、支援工具呼叫的模型部署、所需存取權限及費用核准。 | | |
-| 2 | 無須協助即完成步驟 1-4：Azure 登入、套件安裝、`pip check` 和 `.env` 儲存。 | | |
+| 2 | 無須協助即完成步驟 1-4：Azure 登入、`.venv` 啟用、套件安裝、`pip check` 和 `.env` 儲存。 | | |
 | 3 | 步驟 5 列出 `Local inputs checked...`，接著列出一份報告。 | | |
 | 4 | 報告恰好包含五個必要標題。 | | |
 | 5 | 每月數值符合 `20/1,000`、`25/1,000`、`48/1,000` 和 `21/1,000`。 | | |
@@ -180,7 +243,8 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint` | 使用步驟 2 的專案端點，而非入口網站頁面 URL。 |
 | `loan_originations.csv: require 4,000 rows...` 或其他資料驗證訊息 | 還原未變更的案例檔案，並檢查英文版 [DATA_DICTIONARY.md](../../DATA_DICTIONARY.md)。 |
 | `The supplied CSV files must not contain null values.` | 重新下載或還原未變更的三個 CSV 檔案。 |
-| `Azure CLI not found on path` | 安裝 Azure CLI、開啟新的 PowerShell 終端機，並重做步驟 1。 |
+| `Azure CLI not found on path` | 安裝 Azure CLI、開啟新的終端機，並重做步驟 1。 |
+| `ModuleNotFoundError`（例如 `No module named 'agent_framework'`） | 確認您位於 `source`，使用步驟 3 中適合您作業系統的命令重新啟用 `.venv`，並確認提示字元顯示 `(.venv)`。 |
 
 確認並修正原因後，才再次執行步驟 5。
 
@@ -190,11 +254,19 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 ### 套件安裝錯誤
 
-從案例的 `source` 資料夾重試：
+從案例的 `source` 資料夾，在已啟用 `(.venv)` 的狀態下重試（如果公司 PowerShell 群組原則封鎖 `Activate.ps1`，請切換至 Windows 命令提示字元並依照步驟 3 至 5 操作）：
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
+```
+
+**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
 ```
 
 這些套件已鎖定至經測試的版本。Foundry 整合包含預覽版 `azure-ai-inference` 相依套件。若組織套件來源找不到鎖定版本，請先確認該版本存在於公開 PyPI，再使用組織核准的來源，而不要變更版本。

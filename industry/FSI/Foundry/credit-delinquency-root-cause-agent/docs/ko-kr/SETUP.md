@@ -1,15 +1,15 @@
 # Credit Delinquency Root-Cause Agent: 설정
 
-[English](../../setup.md) | [繁體中文（台灣）](../zh-tw/setup.md) | [简体中文](../zh-cn/setup.md) | [日本語](../ja-jp/setup.md) | [한국어](../ko-kr/setup.md)
+[English](../../SETUP.md) | [繁體中文（台灣）](../zh-tw/SETUP.md) | [简体中文](../zh-cn/SETUP.md) | [日本語](../ja-jp/SETUP.md) | [한국어](../ko-kr/SETUP.md)
 
-하나의 Windows PowerShell 터미널에서 이 가이드의 각 명령 블록을 순서대로 실행합니다. 마지막까지 완료하면 조사를 실행하고 해당 보고서를 읽게 됩니다.
+이 가이드를 하나의 터미널(Windows PowerShell, Windows 명령 프롬프트 또는 macOS/Linux bash/zsh)에서 따라가며 각 명령 블록을 순서대로 실행합니다. 마지막까지 완료하면 조사를 실행하고 보고서를 읽게 됩니다.
 
 ## 시작하기 전에
 
 ### 필요한 항목
 
-- **Windows 컴퓨터:** 명령은 Windows PowerShell용이며 macOS 또는 Linux에서는 테스트되지 않았습니다.
-- **도구:** Python 3.11 이상, Azure CLI, 이 리포지토리를 복제하거나 다운로드한 VS Code. 리포지토리 루트(`industry`가 포함된 폴더)에서 PowerShell을 엽니다.
+- **운영 체제 및 터미널:** Windows(PowerShell 및 명령 프롬프트)와 macOS/Linux(bash/zsh)용 명령을 제공합니다. 이 사례에서는 Windows PowerShell이 기본 테스트 환경이며, macOS 및 Linux 명령은 표준 POSIX 및 Python `venv` 규칙을 따르지만 macOS나 Linux에서 직접 테스트하지 않았습니다.
+- **도구:** Python 3.11 이상(Debian/Ubuntu Linux에서는 `venv` 및 `ensurepip`을 사용할 수 있도록 `python3-venv`도 설치), Azure CLI, 이 리포지토리를 복제하거나 다운로드한 VS Code. `industry`가 포함된 폴더인 리포지토리 루트에서 터미널을 엽니다.
 - **Foundry 프로젝트 및 모델 배포:** Responses API를 통한 도구 호출을 지원해야 합니다. 이 데모는 기존 모델을 호출하며 프로젝트, 배포 또는 게시된 agent를 만들지 않습니다. 필요하면 [Set up Microsoft Foundry resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources), [Create a project](https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects), [Deploy models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments)를 참조하십시오.
 - **프로젝트 소유자가 할당한 액세스 권한:**
   - 데모를 실행하기 위해 필요한 프로젝트의 **Foundry User**.
@@ -32,13 +32,13 @@
 
 **이유:** 이 데모는 Azure 로그인을 사용하며 API 키를 사용하지 않습니다.
 
-```powershell
+```sh
 az login
 ```
 
 계정을 확인합니다.
 
-```powershell
+```sh
 az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 ```
 
@@ -61,26 +61,75 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 
 **이유:** Python 도구는 합성 대출 4,000건을 검증하고 집계하며, 과거 검토 자료 두 건을 읽고, 순차 워크플로를 실행합니다. 로컬 가상 환경은 이러한 패키지를 다른 프로젝트와 분리합니다.
 
-리포지토리 루트에서 이 사례의 `source` 폴더로 이동합니다.
+리포지토리 루트에서 이 사례의 `source` 폴더로 이동하고, Python 3.11 이상인지 확인한 다음 `.venv`를 만든 뒤 사용하는 OS와 셸에 해당하는 블록을 사용하여 바로 활성화합니다.
+
+**Windows (PowerShell):**
 
 ```powershell
-Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-python --version
-python -m venv .venv
+if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
+    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
+    python --version
+    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
+    if ($? -and $LASTEXITCODE -eq 0) {
+        python -m venv .venv
+        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
+    }
+} else {
+    Write-Error 'Run this command from the repository root (the folder containing industry).'
+}
 ```
 
-출력된 Python 버전은 3.11 이상이어야 합니다. 그런 다음 고정된 패키지를 설치하고 확인합니다.
+> PowerShell의 실행 정책 때문에 `Activate.ps1`이 차단되면 현재 터미널 세션에만 스크립트 실행을 허용하고 활성화를 다시 실행합니다.
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> .\.venv\Scripts\Activate.ps1
+> ```
+>
+> 회사 그룹 정책으로도 PowerShell 스크립트가 계속 차단되면 **Windows 명령 프롬프트**를 열고 3~5단계의 **Windows (명령 프롬프트)** 블록을 따릅니다.
+
+**Windows (명령 프롬프트):**
+
+```bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
+  python3 --version && \
+  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
+  python3 -m venv .venv && \
+  source .venv/bin/activate
+```
+
+> Debian/Ubuntu Linux에서 `python3 -m venv .venv` 실행 시 `venv` 또는 `ensurepip`이 없다는 메시지가 표시되면 먼저 해당 Python 버전에 맞는 `python3-venv` 패키지를 설치한 다음, `source` 폴더에 머문 채 `python3 -m venv .venv && source .venv/bin/activate`를 실행하거나 리포지토리 루트로 돌아가 전체 블록을 다시 실행합니다.
+
+터미널 프롬프트에 `(.venv)`가 표시되는지 확인한 다음 고정된 패키지를 설치하고 확인합니다.
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**확인:** 마지막 줄에 **No broken requirements found.**가 표시됩니다. 4단계와 5단계에서는 계속 `source` 폴더에 머무릅니다.
+**Windows (명령 프롬프트) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
+```
+
+**확인:** 터미널 프롬프트에 `(.venv)`가 표시되고 마지막 줄에 **No broken requirements found.**가 표시됩니다. 4단계와 5단계에서는 `.venv`를 활성화한 채로 `source` 폴더에 머무릅니다. 나중에 새 터미널을 열었다면 `source`로 돌아가 3단계의 OS 활성화 명령을 다시 실행한 후 5단계를 진행합니다.
 
 ### 4. 프로젝트 세부 정보 입력
 
 **이유:** 데모는 Git에서 무시되는 로컬 `.env` 파일에서 프로젝트 엔드포인트와 모델 배포를 읽습니다.
+
+`.env`가 아직 없으면 만들고 파일을 엽니다.
+
+**Windows (PowerShell):**
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
@@ -89,7 +138,21 @@ if (-not (Test-Path -LiteralPath .env)) {
 notepad.exe .env
 ```
 
-두 `<...>` 자리 표시자를 교체하고 저장한 뒤 메모장을 닫습니다.
+**Windows (명령 프롬프트):**
+
+```bat
+if not exist .env copy .env.example .env
+notepad .env
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+[ -f .env ] || cp .env.example .env
+code .env
+```
+
+`code`가 `PATH`에 없으면 원하는 텍스트 편집기에서 `.env`를 엽니다. 두 `<...>` 자리 표시자를 교체하고 저장한 뒤 편집기를 닫습니다.
 
 ```dotenv
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
@@ -108,10 +171,10 @@ FOUNDRY_MODEL=<model-deployment-name>
 Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 origination vintage of Contoso Bank's Digital Unsecured Personal Loan portfolio, and what should we verify before changing underwriting rules?
 ```
 
-이 명령은 **요금이 청구되는 모델 요청**을 보냅니다.
+`source` 폴더에 있고 터미널 프롬프트에 `(.venv)`가 표시되는지 확인합니다(새 터미널을 열었다면 3단계의 OS 명령으로 `.venv`를 다시 활성화하십시오). 이 명령은 **요금이 청구되는 모델 요청**을 보냅니다.
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+```sh
+python main.py
 ```
 
 실행 시 간결한 도구 증거와 두 건의 과거 검토 자료가 Foundry 모델로 전송되며, 4,000개의 원시 대출 행 전체는 전송되지 않습니다.
@@ -153,12 +216,12 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 이 데모를 검증하는 동료라면 도움 없이 이 가이드를 따르고 표를 작성합니다. 준비 시간(1-4단계)과 실행 시간(5단계)을 별도로 기록합니다. 합격/불합격 시간 목표는 없습니다.
 
-**사용자 환경:** Windows 버전: ____ | Python(`python --version`): ____ | 모델 배포 이름/유형: ____
+**사용자 환경:** OS 및 셸: ____ | Python(`python --version` / `python3 --version`): ____ | 모델 배포 이름/유형: ____
 
 | # | 확인 | 합격/불합격 | 참고 |
 |---:|---|---|---|
 | 1 | 필수 조건을 이해했으며 Foundry 프로젝트, 도구 호출 모델 배포, 필요한 액세스 권한, 요금 발생 승인이 있습니다. | | |
-| 2 | 도움 없이 1-4단계를 완료했습니다: Azure 로그인, 패키지 설치, `pip check`, `.env` 저장. | | |
+| 2 | 도움 없이 1-4단계를 완료했습니다: Azure 로그인, `.venv` 활성화, 패키지 설치, `pip check`, `.env` 저장. | | |
 | 3 | 5단계에서 `Local inputs checked...`가 출력된 다음 보고서 하나가 출력되었습니다. | | |
 | 4 | 보고서에 정확히 다섯 개의 필수 제목이 있습니다. | | |
 | 5 | 월별 값이 `20/1,000`, `25/1,000`, `48/1,000`, `21/1,000`과 일치합니다. | | |
@@ -180,7 +243,8 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint` | 포털 페이지 URL이 아니라 2단계의 프로젝트 엔드포인트를 사용합니다. |
 | `loan_originations.csv: require 4,000 rows...` 또는 다른 데이터 검증 메시지 | 제공된 사례 파일을 변경하지 않은 상태로 복원하고 영어판 [DATA_DICTIONARY.md](../../DATA_DICTIONARY.md)를 확인합니다. |
 | `The supplied CSV files must not contain null values.` | 세 CSV 파일을 다시 다운로드하거나 변경하지 않은 상태로 복원합니다. |
-| `Azure CLI not found on path` | Azure CLI를 설치하고 새 PowerShell 터미널을 연 다음 1단계를 반복합니다. |
+| `Azure CLI not found on path` | Azure CLI를 설치하고 새 터미널을 연 다음 1단계를 반복합니다. |
+| `ModuleNotFoundError`(예: `No module named 'agent_framework'`) | `source` 폴더에 있는지 확인하고, 3단계의 OS 명령으로 `.venv`를 다시 활성화한 다음 프롬프트에 `(.venv)`가 표시되는지 확인합니다. |
 
 원인을 수정한 후에만 5단계를 다시 실행합니다.
 
@@ -190,11 +254,19 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 ### 패키지 설치 오류
 
-사례의 `source` 폴더에서 다시 시도합니다.
+사례의 `source` 폴더에서 `(.venv)`를 활성화한 상태로 다음 명령을 다시 실행합니다(회사 PowerShell 그룹 정책이 `Activate.ps1`을 차단하면 Windows 명령 프롬프트로 전환하여 3~5단계를 따릅니다).
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
+```
+
+**Windows (명령 프롬프트) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
 ```
 
 패키지는 테스트된 버전으로 고정되어 있습니다. Foundry 통합에는 미리 보기 `azure-ai-inference` 종속성이 포함됩니다. 조직 패키지 원본에서 고정된 버전을 찾을 수 없으면 공개 PyPI에 해당 버전이 있는지 확인하고, 버전을 변경하는 대신 조직에서 승인한 원본을 사용하십시오.

@@ -67,9 +67,9 @@ Python ツールが数値を計算して検証するため、モデルが生の�
 
 ## デモを開始する
 
-> **次へ：** [setup.md](setup.md) を開き、最初から最後まで実行してください。サインインし、既存の Foundry プロジェクトを構成して、調査を実行し、レポートを解釈します。
+> **次へ：** [SETUP.md](SETUP.md) を開き、最初から最後まで実行してください。サインインし、既存の Foundry プロジェクトを構成して、調査を実行し、レポートを解釈します。
 
-Windows PowerShell、Python 3.11 以降、Azure CLI、および Responses API でのツール呼び出しをサポートするモデル デプロイを含む Foundry プロジェクトが必要です。**モデル リクエストには料金が発生します。**
+Python 3.11 以降、Azure CLI、および Responses API を介したツール呼び出しをサポートするモデル デプロイを含む Foundry プロジェクトが必要です（Windows PowerShell/CMD または macOS/Linux bash/zsh）。**モデル リクエストには料金が発生します。**
 
 ## データと関連資料
 

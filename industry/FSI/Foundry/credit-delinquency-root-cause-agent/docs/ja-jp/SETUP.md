@@ -1,15 +1,15 @@
 # Credit Delinquency Root-Cause Agent：セットアップ
 
-[English](../../setup.md) | [繁體中文（台灣）](../zh-tw/setup.md) | [简体中文](../zh-cn/setup.md) | [日本語](../ja-jp/setup.md) | [한국어](../ko-kr/setup.md)
+[English](../../SETUP.md) | [繁體中文（台灣）](../zh-tw/SETUP.md) | [简体中文](../zh-cn/SETUP.md) | [日本語](../ja-jp/SETUP.md) | [한국어](../ko-kr/SETUP.md)
 
-1 つの Windows PowerShell ターミナルで、このガイドの各コマンド ブロックを順番に実行してください。最後まで完了すると、調査を実行してレポートを確認できています。
+1 つのターミナル（Windows PowerShell、Windows コマンド プロンプト、または macOS/Linux bash/zsh）で、このガイドの各コマンド ブロックを順番に実行してください。最後まで完了すると、調査を実行してレポートを確認できています。
 
 ## 開始する前に
 
 ### 必要なもの
 
-- **Windows コンピューター：** これらのコマンドは Windows PowerShell 用であり、macOS または Linux ではテストされていません。
-- **ツール：** Python 3.11 以降、Azure CLI、およびこのリポジトリを複製またはダウンロード済みの VS Code。`industry` が含まれるフォルダーであるリポジトリ ルートで PowerShell を開いてください。
+- **オペレーティング システムとターミナル：** Windows（PowerShell およびコマンド プロンプト）と macOS/Linux（bash/zsh）用のコマンドを用意しています。このケースで主にテスト済みの環境は Windows PowerShell です。macOS と Linux のコマンドは、標準的な POSIX と Python の `venv` 規約に従っていますが、macOS または Linux での実動テストは行っていません。
+- **ツール：** Python 3.11 以降（Debian/Ubuntu Linux では、`venv` と `ensurepip` を利用できるように `python3-venv` もインストールしてください）、Azure CLI、およびこのリポジトリを複製またはダウンロード済みの VS Code。`industry` が含まれるフォルダーであるリポジトリ ルートでターミナルを開いてください。
 - **Foundry プロジェクトとモデル デプロイ：** Responses API を介したツール呼び出しをサポートしている必要があります。このデモは既存モデルを呼び出し、プロジェクト、デプロイ、公開済み agent は作成しません。必要に応じて、[Set up Microsoft Foundry resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources)、[Create a project](https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects)、[Deploy models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/create-model-deployments) を参照してください。
 - **プロジェクト所有者が割り当てたアクセス権：**
   - デモを実行するための、プロジェクトに対する **Foundry User**。
@@ -32,13 +32,13 @@
 
 **理由：** このデモは Azure サインインを使用し、API キーは使用しません。
 
-```powershell
+```sh
 az login
 ```
 
 アカウントを確認します。
 
-```powershell
+```sh
 az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 ```
 
@@ -61,26 +61,75 @@ az account show --query "{Subscription:name,Tenant:tenantId}" --output table
 
 **理由：** Python ツールは、4,000 件の合成融資を検証および集計し、2 件の過去レビューを読み、シーケンシャル ワークフローを実行します。ローカルの仮想環境により、これらのパッケージを他のプロジェクトから分離できます。
 
-リポジトリ ルートから、このケースの `source` フォルダーに移動します。
+リポジトリ ルートから、このケースの `source` フォルダーに移動し、Python 3.11 以降であることを確認して `.venv` を作成し、OS とシェルに対応するブロックを使用して直接アクティブ化します。
+
+**Windows (PowerShell):**
 
 ```powershell
-Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
-python --version
-python -m venv .venv
+if (Test-Path -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source\main.py') {
+    Set-Location -LiteralPath '.\industry\FSI\Foundry\credit-delinquency-root-cause-agent\source' -ErrorAction Stop
+    python --version
+    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')"
+    if ($? -and $LASTEXITCODE -eq 0) {
+        python -m venv .venv
+        if ($? -and $LASTEXITCODE -eq 0) { .\.venv\Scripts\Activate.ps1 }
+    }
+} else {
+    Write-Error 'Run this command from the repository root (the folder containing industry).'
+}
 ```
 
-表示される Python バージョンは 3.11 以降である必要があります。続いて、固定バージョンのパッケージをインストールして確認します。
+> 実行ポリシーにより PowerShell が `Activate.ps1` をブロックする場合は、現在のターミナル セッションだけスクリプトを許可してから、アクティブ化を再実行します。
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> .\.venv\Scripts\Activate.ps1
+> ```
+>
+> 企業のグループ ポリシーにより PowerShell スクリプトが引き続きブロックされる場合は、**Windows コマンド プロンプト**を開き、手順 3 から 5 について **Windows (Command Prompt)** のブロックに従ってください。
+
+**Windows (Command Prompt):**
+
+```bat
+cd industry\FSI\Foundry\credit-delinquency-root-cause-agent\source && python --version && python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && python -m venv .venv && .venv\Scripts\activate.bat
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+cd ./industry/FSI/Foundry/credit-delinquency-root-cause-agent/source && \
+  python3 --version && \
+  python3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 'Python 3.11+ required')" && \
+  python3 -m venv .venv && \
+  source .venv/bin/activate
+```
+
+> Debian/Ubuntu Linux で `python3 -m venv .venv` を実行した際に `venv` または `ensurepip` が見つからないと報告された場合は、先に対応する `python3-venv` パッケージをインストールしてから、`source` フォルダーのまま `python3 -m venv .venv && source .venv/bin/activate` を実行するか、リポジトリ ルートに戻ってブロック全体を再実行してください。
+
+ターミナル プロンプトに `(.venv)` と表示されることを確認してから、固定バージョンのパッケージをインストールして確認します。
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
 ```
 
-**確認：** 最終行に **No broken requirements found.** と表示されます。手順 4 と 5 では、`source` フォルダーに留まってください。
+**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
+```
+
+**確認：** ターミナル プロンプトに `(.venv)` と表示され、最終行に **No broken requirements found.** と表示されます。手順 4 と 5 では、`.venv` をアクティブにしたまま `source` フォルダーに留まってください。後で新しいターミナルを開いた場合は、`source` に戻り、手順 5 の前にお使いの OS に対応するアクティブ化コマンドを再実行してください。
 
 ### 4. プロジェクト情報を入力する
 
 **理由：** デモは、Git で無視されるローカルの `.env` ファイルからプロジェクト エンドポイントとモデル デプロイを読み取ります。
+
+`.env` がまだ存在しない場合は作成してから開きます。
+
+**Windows (PowerShell):**
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) {
@@ -89,7 +138,21 @@ if (-not (Test-Path -LiteralPath .env)) {
 notepad.exe .env
 ```
 
-両方の `<...>` プレースホルダーを置き換え、保存してメモ帳を閉じます。
+**Windows (Command Prompt):**
+
+```bat
+if not exist .env copy .env.example .env
+notepad .env
+```
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+[ -f .env ] || cp .env.example .env
+code .env
+```
+
+`code` が `PATH` にない場合は、任意のテキスト エディターで `.env` を開きます。両方の `<...>` プレースホルダーを置き換え、保存してエディターを閉じます。
 
 ```dotenv
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
@@ -108,10 +171,10 @@ FOUNDRY_MODEL=<model-deployment-name>
 Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 origination vintage of Contoso Bank's Digital Unsecured Personal Loan portfolio, and what should we verify before changing underwriting rules?
 ```
 
-このコマンドは**請求対象のモデル リクエスト**を送信します。
+`source` フォルダーにいること、およびターミナル プロンプトに `(.venv)` と表示されていることを確認します（新しいターミナルを開いた場合は、手順 3 の OS コマンドを使用して `.venv` を再度アクティブ化してください）。このコマンドは**請求対象のモデル リクエスト**を送信します。
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+```sh
+python main.py
 ```
 
 実行時には、コンパクトなツール証拠と 2 件の過去レビューが Foundry モデルに送信されます。4,000 件の生の融資行すべては送信されません。
@@ -153,12 +216,12 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 このデモを確認するチームメイトは、支援なしでこのガイドに従い、表を完成させてください。準備時間（手順 1-4）と実行時間（手順 5）を別々に記録してください。合否の時間目標はありません。
 
-**使用環境：** Windows バージョン：____ | Python（`python --version`）：____ | モデル デプロイ名／種類：____
+**使用環境：** OS とシェル：____ | Python（`python --version` / `python3 --version`）：____ | モデル デプロイ名／種類：____
 
 | # | 確認 | 合格／不合格 | メモ |
 |---:|---|---|---|
 | 1 | 前提条件を理解し、Foundry プロジェクト、ツール呼び出し可能なモデル デプロイ、必要なアクセス権、料金発生の承認がある。 | | |
-| 2 | 支援なしで手順 1-4 を完了した：Azure サインイン、パッケージ インストール、`pip check`、`.env` の保存。 | | |
+| 2 | 支援なしで手順 1-4 を完了した：Azure サインイン、`.venv` のアクティブ化、パッケージ インストール、`pip check`、`.env` の保存。 | | |
 | 3 | 手順 5 で `Local inputs checked...` に続いて 1 つのレポートが出力された。 | | |
 | 4 | レポートに必要な 5 つの見出しが正確に含まれる。 | | |
 | 5 | 月次値が `20/1,000`、`25/1,000`、`48/1,000`、`21/1,000` と一致する。 | | |
@@ -180,7 +243,8 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | `FOUNDRY_PROJECT_ENDPOINT must be an HTTPS Foundry project endpoint` | ポータル ページの URL ではなく、手順 2 のプロジェクト エンドポイントを使用します。 |
 | `loan_originations.csv: require 4,000 rows...` または別のデータ検証メッセージ | 提供されたケース ファイルを変更前の状態へ復元し、英語版の [DATA_DICTIONARY.md](../../DATA_DICTIONARY.md) を確認します。 |
 | `The supplied CSV files must not contain null values.` | 3 つの CSV ファイルを再ダウンロードするか、変更前の状態へ復元します。 |
-| `Azure CLI not found on path` | Azure CLI をインストールし、新しい PowerShell ターミナルを開いて手順 1 を繰り返します。 |
+| `Azure CLI not found on path` | Azure CLI をインストールし、新しいターミナルを開いて手順 1 を繰り返します。 |
+| `ModuleNotFoundError`（例：`No module named 'agent_framework'`） | `source` にいることを確認し、手順 3 の OS コマンドを使用して `.venv` を再度アクティブ化し、プロンプトに `(.venv)` と表示されることを確認します。 |
 
 原因を修正した後にのみ、手順 5 を再実行します。
 
@@ -190,11 +254,19 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 ### パッケージ インストール エラー
 
-ケースの `source` フォルダーから再試行します。
+`source` フォルダーで `(.venv)` をアクティブにしてから再試行します（企業の PowerShell グループ ポリシーにより `Activate.ps1` がブロックされる場合は、Windows コマンド プロンプトに切り替えて手順 3 から 5 に従います）。
+
+**Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m pip check }
+python -m pip install -r requirements.txt
+if ($LASTEXITCODE -eq 0) { python -m pip check }
+```
+
+**Windows (Command Prompt) / macOS / Linux (bash / zsh):**
+
+```bash
+python -m pip install -r requirements.txt && python -m pip check
 ```
 
 パッケージはテスト済みバージョンに固定されています。Foundry 統合にはプレビュー版の `azure-ai-inference` 依存関係が含まれます。組織のパッケージ ソースで固定バージョンが見つからない場合は、そのバージョンが公開 PyPI に存在することを確認し、バージョンを変更せず、組織が承認したソースを使用してください。
