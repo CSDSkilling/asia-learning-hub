@@ -14,7 +14,7 @@ This repository contains a collection of class-ready, use-case-led teaching fram
 | **Financial Services** | Copilot Studio | [Financial Inclusion Impact (Microsoft Copilot harness)](FSI/Copilot-Studio/Financial%20Inclusion%20Impact%20Agent) |
 | **Financial Services** | Copilot Studio | [Commercial Credit Health & Ratio Analyzer (Microsoft Copilot harness)](FSI/Copilot-Studio/Commercial%20Credit%20Health%20Ratio%20Analyzer) |
 | **Financial Services** | Copilot Studio | [Lending Pre-Qualification Agent (Microsoft Copilot harness)](FSI/Copilot-Studio/Lending%20Pre-Qualification%20Agent) |
-| **Financial Services** | Foundry | [Credit Delinquency Root-Cause Agent](FSI/Foundry/credit-delinquency-root-cause-agent) |
+| **Financial Services** | Foundry | [Credit Delinquency Root-Cause Agent](FSI/Foundry/Credit%20Delinquency%20Root%20Cause%20Agent) |
 | **Healthcare** | Copilot | [Reducing Readmissions Through Better Care Transitions](Healthcare/Copilot/Lamna%20Healthcare) |
 | **Healthcare** | Copilot | [From Discharge Delays to Happier Patients: An Operation Manager's Copilot Journey](Healthcare/Copilot/Contoso%20Hospital) |
 | **Healthcare** | Agent Builder | [Hospital Pre-Authorization Assistant](Healthcare/Agent%20Builder/Hospital%20Pre-Authorization%20Assistant) |
@@ -39,7 +39,7 @@ This repository contains a collection of class-ready, use-case-led teaching fram
 | **Retail** | Copilot | [Weekly Store Performance & Promotion Review](Retail/Copilot/Weekly%20Store%20Performance%20%26%20Promotion%20Review) |
 | **Retail** | Agent Builder | [Returns & Exchange Policy Coach](Retail/Agent%20Builder/Returns%20%26%20Exchange%20Policy%20Coach) |
 | **Retail** | Agent Builder | [Store Replenishment & Markdown Advisor](Retail/Agent%20Builder/Store%20Replenishment%20%26%20Markdown%20Advisor) |
-| **Retail** | Foundry | [Store Sales Root-Cause Agent](Retail/Foundry/store-sales-root-cause-agent) |
+| **Retail** | Foundry | [Store Sales Root-Cause Agent](Retail/Foundry/Store%20Sales%20Root%20Cause%20Agent) |
 | **Telco** | Copilot | [From Customer Complaints to a Retention Decision](Telco/Copilot/Customer%20Retention%20Decision) |
 | **Telco** | Copilot | [Regional 5G Service Degradation: From Alarm to Executive Action](Telco/Copilot/5G%20Service%20Degradation) |
 | **Telco** | Agent Builder | [Fix First, Then Retain: Customer Care Knowledge Coaches](Telco/Agent%20Builder/Customer%20Care%20Knowledge%20Coaches) |

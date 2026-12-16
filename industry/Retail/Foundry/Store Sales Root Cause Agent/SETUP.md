@@ -90,7 +90,7 @@ your OS and shell:
 **Windows (PowerShell):**
 
 ```powershell
-cd industry\Retail\Foundry\store-sales-root-cause-agent\source
+cd "industry\Retail\Foundry\Store Sales Root Cause Agent\source"
 python --version
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -104,7 +104,7 @@ python -m venv .venv
 **Windows (Command Prompt):**
 
 ```bat
-cd industry\Retail\Foundry\store-sales-root-cause-agent\source
+cd "industry\Retail\Foundry\Store Sales Root Cause Agent\source"
 python --version
 python -m venv .venv
 .venv\Scripts\activate.bat
@@ -113,7 +113,7 @@ python -m venv .venv
 **macOS / Linux (bash / zsh):**
 
 ```bash
-cd industry/Retail/Foundry/store-sales-root-cause-agent/source
+cd "industry/Retail/Foundry/Store Sales Root Cause Agent/source"
 python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
