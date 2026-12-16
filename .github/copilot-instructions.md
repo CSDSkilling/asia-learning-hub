@@ -11,11 +11,12 @@ delivery, coverage, and Publisher values.
 
 ## Industry use cases
 
-- Add new cases under `industry\<Industry>\<Product>\<kebab-case-use-case>\`.
-  Use these exact product directory names: `Copilot`, `Agent-Builder`,
-  `Copilot-Studio`, `Foundry`, or `Fabric`. Put country-specific variants in
-  a country/region subfolder when needed, rather than making the shared case
-  country-specific.
+- Add new cases under `industry\<Industry>\<Product>\<Use Case Name>`,
+  using Title Case words separated by spaces with no dashes for the use-case
+  directory name. Use these exact product directory names: `Copilot`,
+  `Agent-Builder`, `Copilot-Studio`, `Foundry`, or `Fabric`. Put
+  country-specific variants in a country/region subfolder when needed, rather
+  than making the shared case country-specific.
 - Each use-case `README.md` should cover the scenario, pain points, benefits,
   demo steps, and demo outcome. Write concise demo handoffs for MTTs who
   already know the products, rather than detailed training/lab guides or
@@ -29,9 +30,10 @@ delivery, coverage, and Publisher values.
   Agent Builder, and Copilot Studio; `source\` for Foundry code; `notebook\`
   and `data\` for Fabric assets. Use publicly available reference data and
   fictitious customer names.
-- Preserve existing space-containing or legacy directory names and artifact
-  locations unless a migration is requested. Resolve references against actual
-  files; old index/package links are not templates for new cases.
+- Preserve existing legacy directory names (such as space-containing product
+  folders or hyphenated use-case folders) and artifact locations unless a
+  migration is requested. Resolve references against actual files; old
+  index/package links are not templates for new cases.
 - Have another team member reproduce the setup and verify the instructions
   before treating a deliverable as complete.
 
