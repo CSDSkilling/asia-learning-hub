@@ -40,7 +40,7 @@ Place these files in a `data-files` folder:
 | 6. Align (Teams) | Actions get lost after meetings | Lists decisions, owners and dates | Better follow-through |
 
 ## Stage 1 - Understand the problem in Copilot Chat
-Attach the three Word files and run:
+Attach the three Word files `Discharge_Process_SOP.docx`, `Patient_Feedback_Report.docx`, `Related_Emails.docx` and run:
 
 - **Situation summary**
 >Summarize why discharges are delayed and why patients are unhappy. Cite the source files.
