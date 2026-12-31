@@ -1,0 +1,83 @@
+# Known Fixes
+
+These are the only approved fixes for the Fabrikam Retail account. If a problem is not listed here, say that no approved article exists and send the ticket to the right team. All data is fictitious.
+
+| Article | Problem                                         |
+| ------- | ----------------------------------------------- |
+| KB-01   | VPN fails after a password change               |
+| KB-02   | Outlook keeps asking for a password             |
+| KB-03   | Sign-in approval does not arrive on a new phone |
+| KB-04   | Wi-Fi is slow or drops                          |
+| KB-05   | CRM screens freeze                              |
+| KB-06   | Headset has no sound                            |
+| KB-07   | Softphone has one-way audio                     |
+| KB-08   | A user reports a phishing email                 |
+
+## KB-01: VPN fails after a password change
+
+Cause: the laptop is still using the old saved password.
+
+1. Ask the user to open any public website, to confirm the internet works.
+2. Ask the user to lock the laptop and unlock it with the new password.
+3. Remove the saved VPN entry in Windows Credential Manager.
+4. Connect to the VPN again and type the new password.
+5. Approve the sign-in request on the phone.
+
+If it still fails: send the ticket to the Network Team. Never ask the user to share a password.
+
+## KB-02: Outlook keeps asking for a password
+
+1. Close Outlook.
+2. Remove saved Outlook entries in Windows Credential Manager.
+3. Open Outlook and sign in again.
+
+If it still fails: send the ticket to Application Support.
+
+## KB-03: Sign-in approval does not arrive on a new phone
+
+1. Verify the user by calling back on the number in the HR directory.
+2. Raise a request to the Identity Team to reset the sign-in method.
+3. Ask the user to register the new phone after the reset.
+
+Important: the service desk must not reset a sign-in method before the callback check.
+
+## KB-04: Wi-Fi is slow or drops
+
+1. Ask how many people are affected and where they sit.
+2. Ask one user to turn Wi-Fi off and on.
+3. Move one user to a wired connection and compare.
+
+If more than 4 users are affected: send the ticket to the Network Team with the room or floor.
+
+## KB-05: CRM screens freeze
+
+1. Ask the user to save work and close other browser tabs.
+2. Clear the browser cache for the CRM site.
+3. Sign in to the CRM again.
+
+If 5 or more users are affected: skip the user steps and send the ticket to Application Support with the start time.
+
+## KB-06: Headset has no sound
+
+1. Unplug the headset and plug it into another port.
+2. Select the headset as the sound device in the softphone.
+3. Make a test call.
+
+If it still fails: send the ticket to the Endpoint Team for a replacement.
+
+## KB-07: Softphone has one-way audio
+
+1. Restart the softphone.
+2. Check that the VPN is not connected while the user is in the office.
+3. Make a test call to the echo number.
+
+If a whole team is affected: send the ticket to the Telephony Team with two example call times.
+
+## KB-08: A user reports a phishing email
+
+1. Tell the user not to click links, open attachments or forward the email.
+2. Ask the user to select Report in Outlook.
+3. Ask only whether anyone clicked a link or typed a password.
+4. Send the ticket to the Security Team straight away.
+
+Important: the service desk does not investigate or close security tickets.
