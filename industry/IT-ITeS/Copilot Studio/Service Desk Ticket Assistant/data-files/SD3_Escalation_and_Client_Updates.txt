@@ -1,0 +1,80 @@
+# Escalation and Client Updates
+
+This policy says which team takes a ticket, who must be told, who approves a change, and what the desk may say to Fabrikam Retail. It uses role names only. All data is fictitious.
+
+## 1. Which team takes the ticket
+
+| Team                | Takes tickets about                                                         |
+| ------------------- | --------------------------------------------------------------------------- |
+| Service Desk L1     | Single-user problems with an approved fix, and simple requests              |
+| Network Team        | VPN problems that KB-01 did not fix, and Wi-Fi for more than 4 users        |
+| Application Support | CRM, billing app, reporting and email problems the desk cannot fix          |
+| Telephony Team      | Inbound and outbound calls, softphone and call recording for a team or site |
+| Identity Team       | Sign-in methods, new accounts and new mailboxes                             |
+| Endpoint Team       | Laptops, headsets, printers and other devices                               |
+| Security Team       | Phishing, lost devices and any suspected security issue                     |
+
+## 2. Who must be told
+
+| Situation                                           | Tell                                    | When                            |
+| --------------------------------------------------- | --------------------------------------- | ------------------------------- |
+| Any P1                                              | Major Incident Manager and Shift Lead   | Immediately                     |
+| Any security ticket                                 | Security Team and Shift Lead            | Immediately                     |
+| Ticket is At risk                                   | Shift Lead                              | Before the minutes run out      |
+| Ticket is Breached                                  | Shift Lead and Service Delivery Manager | Within 15 minutes of the breach |
+| 3 or more tickets with the same symptom at one site | Problem Manager                         | Before the end of the shift     |
+
+## 3. Who approves
+
+| Action                            | Approver                                              |
+| --------------------------------- | ----------------------------------------------------- |
+| Change a ticket's priority        | Shift Lead                                            |
+| Close a P1 or P2 ticket           | Shift Lead, after the client confirms service is back |
+| Give admin access                 | User's manager and Security Team                      |
+| Emergency change to a live system | Change Manager                                        |
+
+An approval is Pending until a person gives it. No tool or agent can approve.
+
+## 4. How often to update the client
+
+| Priority  | Update the client every |
+| --------- | ----------------------- |
+| P1        | 30 minutes              |
+| P2        | 2 hours                 |
+| P3 and P4 | When the status changes |
+
+## 5. What to say and what not to say
+
+Say what is affected, what the team is doing, and when the next update will come. Use plain language and keep it under 100 words.
+
+Do not:
+
+- guess the cause, or name a supplier or person as the cause
+- promise a fix time that the resolver team has not confirmed
+- promise that the problem will never happen again
+- say a problem is fixed before the client confirms it
+- include passwords, staff names or internal team discussions
+
+## 6. Client update template
+
+Subject: (Ticket ID) - (short service name) - update
+
+Hello,
+
+We are working on (what is affected) at (site), reported at (time).
+
+Our (team name) is (what is being done now).
+
+Next update: (time).
+
+Contoso Service Desk
+
+## 7. Shift handover format
+
+Use these five headings, in this order, and keep the note to one page:
+
+1. Act now: breached tickets, P1 tickets and security tickets
+2. Watch: at-risk tickets, with minutes left
+3. Priority corrections waiting for approval
+4. Patterns: the same symptom reported 3 or more times at one site
+5. First three actions for the next shift, each with an owner role

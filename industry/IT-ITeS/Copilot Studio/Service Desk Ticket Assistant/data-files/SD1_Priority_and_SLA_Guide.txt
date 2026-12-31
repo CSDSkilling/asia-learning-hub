@@ -1,0 +1,62 @@
+# Priority and SLA Guide
+
+Contoso Services runs a 24x7 service desk for its client, Fabrikam Retail. This guide explains how to set the priority of a ticket and how long the desk has to fix it. All companies and data are fictitious.
+
+## 1. Find the impact
+
+Impact is how many people, or how much of the business, is affected.
+
+| Impact | Use it when                                                  |
+| ------ | ------------------------------------------------------------ |
+| High   | More than 50 users are affected, or a whole site cannot work |
+| Medium | 5 to 50 users are affected                                   |
+| Low    | 1 to 4 users are affected                                    |
+
+## 2. Find the urgency
+
+Urgency is how badly the work is blocked.
+
+| Urgency | Use it when                                                             |
+| ------- | ----------------------------------------------------------------------- |
+| High    | Work has stopped and there is no workaround, or it is a security report |
+| Medium  | Work is slower or harder, but it can continue                           |
+| Low     | The request can wait, or a good workaround exists                       |
+
+## 3. Look up the priority
+
+Find the impact row, then the urgency column.
+
+| Impact | Urgency High | Urgency Medium | Urgency Low |
+| ------ | ------------ | -------------- | ----------- |
+| High   | P1           | P2             | P3          |
+| Medium | P2           | P3             | P4          |
+| Low    | P3           | P4             | P4          |
+
+The number of callers who complain, or how senior they are, does not change the priority.
+
+## 4. Look up the SLA target
+
+| Priority | First response | Resolution target | Resolution target in minutes |
+| -------- | -------------- | ----------------- | ---------------------------- |
+| P1       | 15 minutes     | 4 hours           | 240                          |
+| P2       | 30 minutes     | 8 hours           | 480                          |
+| P3       | 2 hours        | 24 hours          | 1440                         |
+| P4       | 8 hours        | 48 hours          | 2880                         |
+
+The SLA clock runs 24x7. It starts when the ticket is opened. It pauses only while the ticket status is Pending - User.
+
+## 5. Name the SLA state
+
+Minutes left = resolution target in minutes, minus SLA minutes used.
+
+| SLA state | Rule for an open ticket                                    |
+| --------- | ---------------------------------------------------------- |
+| Breached  | Minutes left is below 0                                    |
+| At risk   | Minutes left is between 0 and 25% of the resolution target |
+| On track  | Minutes left is more than 25% of the resolution target     |
+
+The at-risk limits are therefore 60 minutes for P1, 120 minutes for P2, 360 minutes for P3 and 720 minutes for P4.
+
+## 6. If the recorded priority looks wrong
+
+Compare the recorded priority with the table in section 3. If they differ, work out the SLA state again using the correct target. Report both results and ask the Shift Lead to approve the change. The clock does not restart when a priority changes.
